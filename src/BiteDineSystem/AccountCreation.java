@@ -14,6 +14,7 @@ import java.util.Scanner;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 
 /**
@@ -22,14 +23,16 @@ import javax.swing.JToggleButton;
  */
 public class AccountCreation extends javax.swing.JFrame {
 
-    
     private final Color FP_GREEN = new Color(79, 143, 63);    // Available
     private final Color FP_RED = new Color(211, 70, 56);    // Occupied
     private final Color FP_BROWN = new Color(107, 79, 58);    // borders and buttons
     private final Color FP_DARK = new Color(66, 48, 33);     // titles
     private final Color FP_CREAM = new Color(240, 237, 231);  // box background
     private final Color FP_GRAY = new Color(115, 115, 115);  // small text
-    
+
+    private final int MIN = 8;
+    private final int MAX = 12;
+
     /**
      * Creates new form AccountCreation
      */
@@ -46,46 +49,12 @@ public class AccountCreation extends javax.swing.JFrame {
         setResizable(false);
         setLocationRelativeTo(null);
 
-        loginPass.setText("Password");
-        loginPass.setEchoChar((char) 0);
-        loginPass.setForeground(Color.WHITE);
-        loginPass.setBackground(new Color(157, 138, 124));
-
-        loginUser.setForeground(Color.WHITE);
-        loginUser.setBackground(new Color(157, 138, 124));
-
-        loginConfirm.setText("Password");
-        loginConfirm.setEchoChar((char) 0);
-        loginConfirm.setForeground(Color.WHITE);
-        loginConfirm.setBackground(new Color(157, 138, 124));
-
-        try {
-            FileManager.getAccountsFile().getParentFile().mkdirs();
-            FileManager.getAccountsFile().createNewFile();
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Unable to access data.");
-        }
-
+        textFields();
+        buttonUI();
+        fileAccess();
         FileManager.lockFile();
 
-        JToggleButton[] togBtns = {btnShowPass, btnShowConPass};
-
-        for (JToggleButton btn : togBtns) {
-            btn.setOpaque(false);
-            btn.setContentAreaFilled(false);
-            btn.setBorderPainted(false);
-            btn.setFocusPainted(false);
-            btn.setSelected(false);
-            btn.setFocusable(false);
-        }
-
-        btnShowPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
-        btnShowConPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
     }
-
-    // default
-    int min = 8;
-    int max = 12;
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -212,6 +181,51 @@ public class AccountCreation extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void textFields() {
+        loginPass.setText("Password");
+        loginPass.setEchoChar((char) 0);
+
+        loginConfirm.setText("Password");
+        loginConfirm.setEchoChar((char) 0);
+
+        JTextField[] fields = {
+            loginUser,
+            loginPass,
+            loginConfirm
+        };
+
+        for (JTextField field : fields) {
+            field.setForeground(Color.WHITE);
+            field.setBackground(FP_BROWN);
+        }
+    }
+
+    private void buttonUI() {
+        JToggleButton[] togBtns = {
+            btnShowPass,
+            btnShowConPass
+        };
+
+        for (JToggleButton btn : togBtns) {
+            btn.setOpaque(false);
+            btn.setContentAreaFilled(false);
+            btn.setBorderPainted(false);
+            btn.setFocusPainted(false);
+            btn.setSelected(false);
+            btn.setFocusable(false);
+            btn.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
+        }
+    }
+
+    private void fileAccess() {
+        try {
+            FileManager.getAccountsFile().getParentFile().mkdirs();
+            FileManager.getAccountsFile().createNewFile();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to access data.");
+        }
+    }
+
     private void loginUserFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_loginUserFocusGained
         // placeholder text
         if (loginUser.getText().equals("Username")) {
@@ -236,7 +250,7 @@ public class AccountCreation extends javax.swing.JFrame {
             if (btnShowPass.isSelected()) {
                 loginPass.setEchoChar((char) 0);
             } else {
-               loginPass.setEchoChar('*');
+                loginPass.setEchoChar('*');
             }
         }
     }//GEN-LAST:event_loginPassFocusGained
@@ -257,14 +271,14 @@ public class AccountCreation extends javax.swing.JFrame {
 
         if (inputUser.isEmpty() || inputUser.equals("Username")) {
             JOptionPane.showMessageDialog(this, "Please enter a username.");
-        } else if (inputUser.length() > max) {
+        } else if (inputUser.length() > MAX) {
             JOptionPane.showMessageDialog(this, "Please enter a maximum of 12 characters only.");
             loginUser.setText("Username");
         } else if (inputUser.contains(" ")) {
             JOptionPane.showMessageDialog(this, "Username must not contain spaces.");
         } else if (inputPass.isEmpty() || inputPass.equals("Password")) {
             JOptionPane.showMessageDialog(this, "Please enter a password.");
-        } else if (inputPass.length() < min || inputPass.length() > max) {
+        } else if (inputPass.length() < MIN || inputPass.length() > MAX) {
             JOptionPane.showMessageDialog(this, "Please enter 8 - 12 characters only.");
             loginPass.setText("Password");
             loginConfirm.setText("Password");
@@ -443,7 +457,7 @@ public class AccountCreation extends javax.swing.JFrame {
             if (btnShowConPass.isSelected()) {
                 loginConfirm.setEchoChar((char) 0);
             } else {
-               loginConfirm.setEchoChar('*');
+                loginConfirm.setEchoChar('*');
             }
         }
     }//GEN-LAST:event_loginConfirmFocusGained
