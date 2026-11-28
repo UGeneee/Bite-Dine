@@ -24,7 +24,7 @@ public class Dashboard extends javax.swing.JFrame {
         initComponents();
         setTitle("Bite & Dine - Dashboard");
         setIconImage(new ImageIcon(
-                getClass().getResource("/bite/dine/Resources/logo_icon.png")).getImage());;
+                getClass().getResource("/bite/dine/Resources/logo_icon.png")).getImage());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(new Color(240, 237, 231));
         setSize(1078, 580);
