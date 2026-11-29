@@ -5,13 +5,16 @@
 package BiteDineSystem;
 
 import Models.FileManager;
+import Models.Colors;
 import java.awt.Color;
+import java.awt.Font;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
@@ -22,13 +25,6 @@ import javax.swing.JToggleButton;
  * @author Acer
  */
 public class AccountCreation extends javax.swing.JFrame {
-
-    private final Color FP_GREEN = new Color(79, 143, 63);    // Available
-    private final Color FP_RED = new Color(211, 70, 56);    // Occupied
-    private final Color FP_BROWN = new Color(107, 79, 58);    // borders and buttons
-    private final Color FP_DARK = new Color(66, 48, 33);     // titles
-    private final Color FP_CREAM = new Color(240, 237, 231);  // box background
-    private final Color FP_GRAY = new Color(115, 115, 115);  // small text
 
     private final int MIN = 8;
     private final int MAX = 12;
@@ -50,6 +46,7 @@ public class AccountCreation extends javax.swing.JFrame {
         setLocationRelativeTo(null);
 
         textFields();
+        showPass();
         buttonUI();
         fileAccess();
         FileManager.lockFile();
@@ -73,9 +70,9 @@ public class AccountCreation extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         btnCreate = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
-        btnBack = new javax.swing.JLabel();
         confirmPass = new javax.swing.JLabel();
         loginConfirm = new javax.swing.JPasswordField();
+        btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(430, 441));
@@ -92,6 +89,11 @@ public class AccountCreation extends javax.swing.JFrame {
             }
             public void focusLost(java.awt.event.FocusEvent evt) {
                 loginUserFocusLost(evt);
+            }
+        });
+        loginUser.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                loginUserActionPerformed(evt);
             }
         });
         getContentPane().add(loginUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 263, 50));
@@ -136,6 +138,7 @@ public class AccountCreation extends javax.swing.JFrame {
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 130, -1, -1));
 
         btnCreate.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        btnCreate.setForeground(new java.awt.Color(255, 255, 255));
         btnCreate.setText("Create");
         btnCreate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -145,6 +148,7 @@ public class AccountCreation extends javax.swing.JFrame {
         getContentPane().add(btnCreate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 330, 100, -1));
 
         btnDelete.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("Delete");
         btnDelete.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -152,14 +156,6 @@ public class AccountCreation extends javax.swing.JFrame {
             }
         });
         getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 330, 100, -1));
-
-        btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/back.png"))); // NOI18N
-        btnBack.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                btnBackMouseClicked(evt);
-            }
-        });
-        getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 40, 40));
 
         confirmPass.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         confirmPass.setText("Confirm Password");
@@ -177,6 +173,14 @@ public class AccountCreation extends javax.swing.JFrame {
             }
         });
         getContentPane().add(loginConfirm, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 260, 263, 50));
+
+        btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/return.png"))); // NOI18N
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -196,11 +200,33 @@ public class AccountCreation extends javax.swing.JFrame {
 
         for (JTextField field : fields) {
             field.setForeground(Color.WHITE);
-            field.setBackground(FP_BROWN);
+            field.setBackground(Colors.FP_BROWN2);
         }
     }
 
     private void buttonUI() {
+        btnBack.setContentAreaFilled(false);
+
+        btnBack.setIcon(new ImageIcon(
+                getClass().getResource("/bite/dine/Resources/return.png")
+        ));
+
+        JButton[] btns = {
+            btnCreate,
+            btnDelete,
+            btnBack
+        };
+
+        for (JButton btn : btns) {
+            btn.setFont(new Font("Segoe UI", Font.PLAIN, 24));
+            btn.setFocusPainted(false);
+            btn.setBorderPainted(false);
+            btn.setOpaque(false);
+            btn.setBackground(Colors.FP_BROWN2);
+        }
+    }
+
+    private void showPass() {
         JToggleButton[] togBtns = {
             btnShowPass,
             btnShowConPass
@@ -316,20 +342,6 @@ public class AccountCreation extends javax.swing.JFrame {
 
 
     }//GEN-LAST:event_btnCreateActionPerformed
-
-    private void btnBackMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseClicked
-        int response = JOptionPane.showConfirmDialog(
-                this,
-                "Do you leave Account Creation?",
-                "Leave?",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE
-        );
-        if (response == JOptionPane.YES_OPTION) {
-            new Login().setVisible(true);
-            this.dispose();
-        }
-    }//GEN-LAST:event_btnBackMouseClicked
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         ArrayList<String> accounts = new ArrayList<>();
@@ -502,6 +514,24 @@ public class AccountCreation extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnShowPassActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                "Do you leave Account Creation?",
+                "Leave?",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+        if (response == JOptionPane.YES_OPTION) {
+            new Login().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void loginUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginUserActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_loginUserActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -538,7 +568,7 @@ public class AccountCreation extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel btnBack;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnCreate;
     private javax.swing.JButton btnDelete;
     private javax.swing.JToggleButton btnShowConPass;
