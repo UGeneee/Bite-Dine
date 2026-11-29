@@ -1,5 +1,6 @@
 package BiteDineSystem;
 
+import Models.Colors;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -16,14 +17,6 @@ public class Dashboard extends javax.swing.JFrame {
     private final String ASSIGN_TABLE = "ASSIGN_TABLE";
     private final String FLOOR_PLAN = "FLOOR_PLAN";
     private final String GUEST_LIST = "GUEST_LIST";
-
-    private final Color FP_GREEN = new Color(79, 143, 63);    // Available
-    private final Color FP_RED = new Color(211, 70, 56);    // Occupied
-    private final Color FP_BROWN = new Color(107, 79, 58);    // borders and buttons
-    private final Color FP_DARK = new Color(66, 48, 33);     // titles
-    private final Color FP_CREAM = new Color(240, 237, 231);  // box background
-    private final Color FP_GRAY = new Color(115, 115, 115);  // small text
-    private final Color FP_BROWN2 = new Color(77, 62, 47); // btns
 
     private JButton activeButton;
 
@@ -96,6 +89,15 @@ public class Dashboard extends javax.swing.JFrame {
         lblCleanT = new javax.swing.JLabel();
         cleanNum = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        gListPanel = new javax.swing.JPanel();
+        gListHero = new javax.swing.JLabel();
+        gListSubHero = new javax.swing.JLabel();
+        btnAddGuest = new javax.swing.JButton();
+        gSeparator = new javax.swing.JSeparator();
+        lblGName = new javax.swing.JLabel();
+        lblTotalP = new javax.swing.JLabel();
+        lblArrival = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         assignTablePanel = new javax.swing.JPanel();
         floorPlanPanel = new javax.swing.JPanel();
         guestListPanel = new javax.swing.JPanel();
@@ -441,13 +443,92 @@ public class Dashboard extends javax.swing.JFrame {
                 .addGap(20, 20, 20))
         );
 
+        gListPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        gListHero.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        gListHero.setText("Guest List");
+
+        gListSubHero.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        gListSubHero.setText("Customers waiting to be seated.");
+
+        btnAddGuest.setBackground(new java.awt.Color(77, 62, 47));
+        btnAddGuest.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnAddGuest.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddGuest.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/add.png"))); // NOI18N
+        btnAddGuest.setText("Add Guest");
+
+        lblGName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblGName.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblGName.setText("Guest Name");
+        lblGName.setToolTipText("");
+
+        lblTotalP.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblTotalP.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTotalP.setText("Total Party");
+        lblTotalP.setToolTipText("");
+
+        lblArrival.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblArrival.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblArrival.setText("Arrival");
+        lblArrival.setToolTipText("");
+
+        lblStatus.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblStatus.setText("Status");
+        lblStatus.setToolTipText("");
+
+        javax.swing.GroupLayout gListPanelLayout = new javax.swing.GroupLayout(gListPanel);
+        gListPanel.setLayout(gListPanelLayout);
+        gListPanelLayout.setHorizontalGroup(
+            gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(gListPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(gSeparator)
+                    .addGroup(gListPanelLayout.createSequentialGroup()
+                        .addGroup(gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(gListHero)
+                            .addComponent(gListSubHero))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnAddGuest))
+                    .addGroup(gListPanelLayout.createSequentialGroup()
+                        .addComponent(lblGName, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(25, 25, 25)
+                        .addComponent(lblTotalP, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(25, 25, 25)
+                        .addComponent(lblArrival, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                        .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        gListPanelLayout.setVerticalGroup(
+            gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(gListPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(btnAddGuest, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, gListPanelLayout.createSequentialGroup()
+                        .addComponent(gListHero)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(gListSubHero)))
+                .addGap(28, 28, 28)
+                .addGroup(gListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblGName)
+                    .addComponent(lblTotalP)
+                    .addComponent(lblArrival)
+                    .addComponent(lblStatus))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(gSeparator, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(158, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
         dashboardPanel.setLayout(dashboardPanelLayout);
         dashboardPanelLayout.setHorizontalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(dashboardPanelLayout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(dashboardPanelLayout.createSequentialGroup()
                         .addComponent(lblAvail, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(35, 35, 35)
@@ -457,8 +538,9 @@ public class Dashboard extends javax.swing.JFrame {
                         .addGap(35, 35, 35)
                         .addComponent(lblReserved, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(dashSubHero, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dashHero))
-                .addContainerGap(32, Short.MAX_VALUE))
+                    .addComponent(dashHero)
+                    .addComponent(gListPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         dashboardPanelLayout.setVerticalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -473,7 +555,9 @@ public class Dashboard extends javax.swing.JFrame {
                     .addComponent(lblAvail, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblOccupied, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblCleaning, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(362, Short.MAX_VALUE))
+                .addGap(27, 27, 27)
+                .addComponent(gListPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         contentPanel.add(dashboardPanel, "card2");
@@ -482,7 +566,7 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel.setLayout(assignTablePanelLayout);
         assignTablePanelLayout.setHorizontalGroup(
             assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 776, Short.MAX_VALUE)
+            .addGap(0, 792, Short.MAX_VALUE)
         );
         assignTablePanelLayout.setVerticalGroup(
             assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -495,7 +579,7 @@ public class Dashboard extends javax.swing.JFrame {
         floorPlanPanel.setLayout(floorPlanPanelLayout);
         floorPlanPanelLayout.setHorizontalGroup(
             floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 776, Short.MAX_VALUE)
+            .addGap(0, 792, Short.MAX_VALUE)
         );
         floorPlanPanelLayout.setVerticalGroup(
             floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -514,7 +598,7 @@ public class Dashboard extends javax.swing.JFrame {
             .addGroup(guestListPanelLayout.createSequentialGroup()
                 .addGap(169, 169, 169)
                 .addComponent(jLabel9)
-                .addContainerGap(121, Short.MAX_VALUE))
+                .addContainerGap(137, Short.MAX_VALUE))
         );
         guestListPanelLayout.setVerticalGroup(
             guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -534,7 +618,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(contentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -548,17 +632,41 @@ public class Dashboard extends javax.swing.JFrame {
     private void labelUI() {
         dashHero.setFont(new Font("Segoe UI", Font.BOLD, 28));
         dashSubHero.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        gListHero.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        gListSubHero.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-        dashHero.setForeground(FP_DARK);
-        dashSubHero.setForeground(FP_GRAY);
+        dashHero.setForeground(Colors.FP_DARK);
+        dashSubHero.setForeground(Colors.FP_GRAY);
+        gListHero.setForeground(Colors.FP_DARK);
+        gListSubHero.setForeground(Colors.FP_GRAY);
+        
+        gSeparator.setForeground(Color.BLACK);
+        gSeparator.setBackground(Color.BLACK);
+        gSeparator.setOpaque(true);
+        gSeparator.setPreferredSize(new Dimension(0, 2));
 
         JLabel[] labels = {
-            lblAvailT, lblOccuT, lblCleanT, lblTotalGuest
+            lblAvailT, 
+            lblOccuT, 
+            lblCleanT, 
+            lblTotalGuest
         };
 
         for (JLabel lbl : labels) {
             lbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
             lbl.setForeground(Color.WHITE);
+        }
+        
+        JLabel[] gLabels = {
+            lblGName,
+            lblTotalP,
+            lblArrival,
+            lblStatus
+        };
+        
+        for (JLabel lbl : gLabels) {
+            lbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            lbl.setForeground(Color.BLACK);
         }
 
         lblAvailT.setText("Available Tables".toUpperCase());
@@ -567,7 +675,7 @@ public class Dashboard extends javax.swing.JFrame {
         lblCleanT.setText("Cleaning Tables".toUpperCase());
 
         JButton[] btns = {
-            btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList, btnLogout
+            btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList, btnLogout, btnAddGuest
         };
 
         for (JButton btn : btns) {
@@ -585,7 +693,7 @@ public class Dashboard extends javax.swing.JFrame {
         for (JButton button : btns) {
             button.setOpaque(false);
             button.setContentAreaFilled(false);
-            button.setBackground(FP_BROWN2);
+            button.setBackground(Colors.FP_BROWN2);
         }
         setActiveButton(btnDashboard);
     }
@@ -595,7 +703,7 @@ public class Dashboard extends javax.swing.JFrame {
         if (button != activeButton) {
             button.setOpaque(true);
             button.setContentAreaFilled(true);
-            button.setBackground(FP_BROWN2);
+            button.setBackground(Colors.FP_BROWN2);
         }
     }
 
@@ -619,7 +727,7 @@ public class Dashboard extends javax.swing.JFrame {
             if (button == activeButton) {
                 button.setOpaque(true);
                 button.setContentAreaFilled(true);
-                button.setBackground(FP_BROWN2);
+                button.setBackground(Colors.FP_BROWN2);
 
             } else {
                 button.setOpaque(false);
@@ -651,11 +759,12 @@ public class Dashboard extends javax.swing.JFrame {
             dashboardPanel,
             floorPlanPanel,
             guestListPanel,
-            assignTablePanel
+            assignTablePanel,
+            gListPanel
         };
 
         for (JPanel panel : panels) {
-            panel.setBackground(FP_CREAM);
+            panel.setBackground(Colors.FP_CREAM);
         }
         switchPanel(DASHBOARD);
     }
@@ -691,16 +800,19 @@ public class Dashboard extends javax.swing.JFrame {
 
     private void btnFloorPlanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFloorPlanActionPerformed
         setActiveButton(btnFloorPlan);
+        setTitle("Bite & Dine - Floor Plan");
         switchPanel(FLOOR_PLAN);
     }//GEN-LAST:event_btnFloorPlanActionPerformed
 
     private void btnAssignTableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignTableActionPerformed
         setActiveButton(btnAssignTable);
+        setTitle("Bite & Dine - Assign Table");
         switchPanel(ASSIGN_TABLE);
     }//GEN-LAST:event_btnAssignTableActionPerformed
 
     private void btnGuestListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuestListActionPerformed
         setActiveButton(btnGuestList);
+        setTitle("Bite & Dine - Guest Lists");
         switchPanel(GUEST_LIST);
     }//GEN-LAST:event_btnGuestListActionPerformed
 
@@ -746,21 +858,21 @@ public class Dashboard extends javax.swing.JFrame {
         JLabel AStitle = new JLabel("Assign Table");
         AStitle.setBounds(20, 15, 400, 40);
         AStitle.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        AStitle.setForeground(FP_DARK);
+        AStitle.setForeground(Colors.FP_DARK);
         assignTablePanel.add(AStitle);
 
         // Assign Table Subtitle
         JLabel ASsubtitle = new JLabel("Assign tables to guests");
         ASsubtitle.setBounds(20, 55, 400, 25);
         ASsubtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        ASsubtitle.setForeground(FP_GRAY);
+        ASsubtitle.setForeground(Colors.FP_GRAY);
         assignTablePanel.add(ASsubtitle);
 
         // Guest Label
         JLabel guestLabel = new JLabel("Select Guests");
         guestLabel.setBounds(20, 110, 200, 25);
         guestLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        guestLabel.setForeground(FP_DARK);
+        guestLabel.setForeground(Colors.FP_DARK);
         assignTablePanel.add(guestLabel);
 
         // Guest Dropdown
@@ -789,15 +901,15 @@ public class Dashboard extends javax.swing.JFrame {
 
         // ---------- Title and subtitle ----------
         floorPlanPanel.add(fpLabel("Floor Plan", 20, 15, 400, 40,
-                new Font("Segoe UI", Font.BOLD, 28), FP_DARK));
+                new Font("Segoe UI", Font.BOLD, 28), Colors.FP_DARK));
         floorPlanPanel.add(fpLabel("Select a table to manage its status", 20, 55, 400, 25,
-                new Font("Segoe UI", Font.PLAIN, 14), FP_GRAY));
+                new Font("Segoe UI", Font.PLAIN, 14), Colors.FP_GRAY));
 
         // ---------- Box 1 (top left): the table buttons ----------
         fpTables = fpBox(20, 100, 350, 200);
         fpTables.setLayout(new GridLayout(0, 2, 10, 10));   // 2 columns
         fpTables.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(FP_BROWN, 1),
+                BorderFactory.createLineBorder(Colors.FP_BROWN, 1),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 
         String[] ids = {"T01", "T02", "T05", "T06", "T09", "T10"};
@@ -806,7 +918,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         for (int i = 0; i < ids.length; i++) {
             JButton b = new JButton(ids[i]);
-            b.setBackground(available[i] ? FP_GREEN : FP_RED);
+            b.setBackground(available[i] ? Colors.FP_GREEN : Colors.FP_RED);
             b.setForeground(Color.WHITE);
             b.setFont(new Font("Segoe UI", Font.BOLD, 14));
             b.setFocusPainted(false);
@@ -819,19 +931,19 @@ public class Dashboard extends javax.swing.JFrame {
         fpDetails = fpBox(20, 315, 350, 200);
 
         fpTableName = fpLabel("Table 01", 20, 15, 200, 28,
-                new Font("Segoe UI", Font.BOLD, 16), FP_DARK);
+                new Font("Segoe UI", Font.BOLD, 16), Colors.FP_DARK);
         fpCapacity = fpLabel("Capacity: 4", 20, 45, 200, 20,
-                new Font("Segoe UI", Font.PLAIN, 12), FP_GRAY);
+                new Font("Segoe UI", Font.PLAIN, 12), Colors.FP_GRAY);
 
         // Green / red badge on the right
         fpStatus = fpLabel("Available", 240, 15, 90, 28,
                 new Font("Segoe UI", Font.BOLD, 13), Color.WHITE);
         fpStatus.setOpaque(true);
-        fpStatus.setBackground(FP_GREEN);
+        fpStatus.setBackground(Colors.FP_GREEN);
         fpStatus.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel fpStatusTitle = fpLabel("Table Status", 20, 85, 200, 20,
-                new Font("Segoe UI", Font.BOLD, 13), FP_DARK);
+                new Font("Segoe UI", Font.BOLD, 13), Colors.FP_DARK);
 
         fpCmbStatus = new JComboBox<>(new String[]{"Available", "Occupied"});
         fpCmbStatus.setBounds(20, 110, 310, 32);
@@ -852,9 +964,9 @@ public class Dashboard extends javax.swing.JFrame {
 
         fpAdd.add(fpTitleBar("Add Table", 350));
         fpAdd.add(fpLabel("Table Number *", 20, 50, 150, 20,
-                new Font("Segoe UI", Font.BOLD, 12), FP_DARK));
+                new Font("Segoe UI", Font.BOLD, 12), Colors.FP_DARK));
         fpAdd.add(fpLabel("Capacity *", 200, 50, 100, 20,
-                new Font("Segoe UI", Font.BOLD, 12), FP_DARK));
+                new Font("Segoe UI", Font.BOLD, 12), Colors.FP_DARK));
 
         fpTxtNumber = new JTextField();
         fpTxtNumber.setBounds(20, 75, 150, 32);
@@ -875,7 +987,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         fpRemove.add(fpTitleBar("Remove Table", 350));
         fpRemove.add(fpLabel("Select Table", 20, 50, 150, 20,
-                new Font("Segoe UI", Font.BOLD, 12), FP_DARK));
+                new Font("Segoe UI", Font.BOLD, 12), Colors.FP_DARK));
 
         fpCmbRemove = new JComboBox<>();
         for (String id : ids) {
@@ -888,7 +1000,7 @@ public class Dashboard extends javax.swing.JFrame {
         // The html tags make the text wrap onto two lines
         fpRemove.add(fpLabel(
                 "<html>This action will permanently remove the table from the system.</html>",
-                20, 115, 310, 36, new Font("Segoe UI", Font.PLAIN, 12), FP_RED));
+                20, 115, 310, 36, new Font("Segoe UI", Font.PLAIN, 12), Colors.FP_RED));
 
         fpBtnRemove = fpBrownButton("Remove", 230, 155, 100, 32);
         fpRemove.add(fpBtnRemove);
@@ -903,8 +1015,8 @@ public class Dashboard extends javax.swing.JFrame {
     private JPanel fpBox(int x, int y, int w, int h) {
         JPanel p = new JPanel(null);
         p.setBounds(x, y, w, h);
-        p.setBackground(FP_CREAM);
-        p.setBorder(BorderFactory.createLineBorder(FP_BROWN, 1));
+        p.setBackground(Colors.FP_CREAM);
+        p.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 1));
         return p;
     }
 
@@ -913,7 +1025,7 @@ public class Dashboard extends javax.swing.JFrame {
         JLabel l = new JLabel(text);
         l.setBounds(1, 1, boxWidth - 2, 34);
         l.setOpaque(true);
-        l.setBackground(FP_BROWN);
+        l.setBackground(Colors.FP_BROWN);
         l.setForeground(Color.WHITE);
         l.setFont(new Font("Segoe UI", Font.BOLD, 14));
         l.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
@@ -933,7 +1045,7 @@ public class Dashboard extends javax.swing.JFrame {
     private JButton fpBrownButton(String text, int x, int y, int w, int h) {
         JButton b = new JButton(text);
         b.setBounds(x, y, w, h);
-        b.setBackground(FP_BROWN);
+        b.setBackground(Colors.FP_BROWN);
         b.setForeground(Color.WHITE);
         b.setFont(new Font("Segoe UI", Font.BOLD, 13));
         b.setFocusPainted(false);
@@ -978,6 +1090,7 @@ public class Dashboard extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel assignTablePanel;
     private javax.swing.JLabel availNum;
+    private javax.swing.JButton btnAddGuest;
     private javax.swing.JButton btnAssignTable;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnFloorPlan;
@@ -992,6 +1105,10 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel dashSubHero;
     private javax.swing.JPanel dashboardPanel;
     private javax.swing.JPanel floorPlanPanel;
+    private javax.swing.JLabel gListHero;
+    private javax.swing.JPanel gListPanel;
+    private javax.swing.JLabel gListSubHero;
+    private javax.swing.JSeparator gSeparator;
     private javax.swing.JPanel guestListPanel;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -1001,17 +1118,21 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel lblArrival;
     private javax.swing.JPanel lblAvail;
     private javax.swing.JLabel lblAvailT;
     private javax.swing.JLabel lblCleanT;
     private javax.swing.JPanel lblCleaning;
     private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblGName;
     private javax.swing.JLabel lblLocal;
     private javax.swing.JLabel lblOccuT;
     private javax.swing.JPanel lblOccupied;
     private javax.swing.JPanel lblReserved;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTime;
     private javax.swing.JLabel lblTotalGuest;
+    private javax.swing.JLabel lblTotalP;
     private javax.swing.JLabel occuNum;
     private javax.swing.JLabel resNum;
     // End of variables declaration//GEN-END:variables
