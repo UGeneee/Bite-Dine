@@ -754,6 +754,8 @@ public class Dashboard extends javax.swing.JFrame {
         contentPanel.add(assignTablePanel, ASSIGN_TABLE);
         contentPanel.add(guestListPanel, GUEST_LIST);
 
+        gListPanel.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 2));
+        
         JPanel[] panels = {
             contentPanel,
             dashboardPanel,
