@@ -26,6 +26,8 @@ public class Dashboard extends javax.swing.JFrame {
     private final Color FP_BROWN2 = new Color(77, 62, 47); // btns
 
     private JButton activeButton;
+    //klynn
+    private JComboBox<String> guestDropdown;
 
     /**
      * Creates new form Dashboard
@@ -49,8 +51,18 @@ public class Dashboard extends javax.swing.JFrame {
         sidebarNav();
         navPanels();
 
-        createAssignTableUI();
+        assignTablePanel.setLayout(new BorderLayout());
+        assignTablePanel.removeAll();
+        assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
+        assignTablePanel.revalidate();
+        assignTablePanel.repaint();
         createFloorPlanUI();
+        
+        guestListPanel.setLayout(new BorderLayout());
+        guestListPanel.removeAll();
+        guestListPanel.add(new GuestListPanel(), BorderLayout.CENTER);
+        guestListPanel.revalidate();
+        guestListPanel.repaint();
     }
 
     /**
@@ -764,7 +776,8 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel.add(guestLabel);
 
         // Guest Dropdown
-        JComboBox<String> guestDropdown = new JComboBox<>();
+        
+        guestDropdown = new JComboBox<>();
         guestDropdown.addItem("Choose a guest");
         guestDropdown.setBounds(20, 140, 680, 40);
         guestDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 14));
