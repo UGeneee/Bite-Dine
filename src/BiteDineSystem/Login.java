@@ -18,6 +18,13 @@ import java.util.Scanner;
  */
 public class Login extends javax.swing.JFrame {
 
+    private final Color FP_GREEN = new Color(79, 143, 63);    // Available
+    private final Color FP_RED = new Color(211, 70, 56);    // Occupied
+    private final Color FP_BROWN = new Color(107, 79, 58);    // borders and buttons
+    private final Color FP_DARK = new Color(66, 48, 33);     // titles
+    private final Color FP_CREAM = new Color(240, 237, 231);  // box background
+    private final Color FP_GRAY = new Color(115, 115, 115);  // small text
+
     /**
      * Creates new form Login
      */
@@ -35,25 +42,9 @@ public class Login extends javax.swing.JFrame {
         setResizable(false);
         setLocationRelativeTo(null);
 
-        loginPass.setText("Password");
-        loginPass.setEchoChar((char) 0);
-        loginPass.setForeground(Color.WHITE);
-        loginPass.setBackground(new Color(157, 138, 124));
-
-        loginUser.setForeground(Color.WHITE);
-        loginUser.setBackground(new Color(157, 138, 124));
-
-        btnLogin.setBackground(new Color(77, 62, 47));
-        btnLogin.setForeground(Color.WHITE);
-
-        btnShowPass.setOpaque(false);
-        btnShowPass.setContentAreaFilled(false);
-        btnShowPass.setBorderPainted(false);
-        btnShowPass.setFocusPainted(false);
-        btnShowPass.setSelected(false);
-        btnShowPass.setFocusable(false);
-
-        btnShowPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
+        textFields();
+        buttonUI();
+        FileManager.protectAccountsFile();
     }
 
     /**
@@ -141,6 +132,35 @@ public class Login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void textFields() {
+        loginPass.setText("Password");
+        loginPass.setEchoChar((char) 0);
+
+        JTextField[] fields = {
+            loginUser,
+            loginPass
+        };
+
+        for (JTextField field : fields) {
+            field.setForeground(Color.WHITE);
+            field.setBackground(FP_BROWN);
+        }
+    }
+
+    private void buttonUI() {
+        btnLogin.setBackground(new Color(77, 62, 47));
+        btnLogin.setForeground(Color.WHITE);
+
+        btnShowPass.setOpaque(false);
+        btnShowPass.setContentAreaFilled(false);
+        btnShowPass.setBorderPainted(false);
+        btnShowPass.setFocusPainted(false);
+        btnShowPass.setSelected(false);
+        btnShowPass.setFocusable(false);
+
+        btnShowPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
+    }
 
     private void btnShowPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowPassActionPerformed
         if (btnShowPass.isSelected()) {
@@ -247,7 +267,7 @@ public class Login extends javax.swing.JFrame {
             if (btnShowPass.isSelected()) {
                 loginPass.setEchoChar((char) 0);
             } else {
-               loginPass.setEchoChar('*');
+                loginPass.setEchoChar('*');
             }
         }
     }
