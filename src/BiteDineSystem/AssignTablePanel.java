@@ -15,6 +15,10 @@ public class AssignTablePanel extends javax.swing.JPanel {
      */
     public AssignTablePanel() {
         initComponents();
+        
+        setLayout(new java.awt.BorderLayout()); 
+        removeAll();
+        add(assignTablePanel, java.awt.BorderLayout.CENTER);
     }
 
     /**
@@ -37,6 +41,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
 
         assignTablePanel.setBackground(new java.awt.Color(240, 237, 231));
         assignTablePanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(66, 48, 33), 2));
+        assignTablePanel.setPreferredSize(new java.awt.Dimension(900, 356));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
@@ -70,7 +75,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
         assignTablePanel.setLayout(assignTablePanelLayout);
         assignTablePanelLayout.setHorizontalGroup(
             assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, 918, Short.MAX_VALUE)
+            .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, 896, Short.MAX_VALUE)
             .addGroup(assignTablePanelLayout.createSequentialGroup()
                 .addGroup(assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(assignTablePanelLayout.createSequentialGroup()
