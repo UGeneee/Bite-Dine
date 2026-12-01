@@ -19,6 +19,8 @@ public class Dashboard extends javax.swing.JFrame {
     private final String GUEST_LIST = "GUEST_LIST";
 
     private JButton activeButton;
+    //klynn
+    private JComboBox<String> guestDropdown;
 
     /**
      * Creates new form Dashboard
@@ -42,8 +44,22 @@ public class Dashboard extends javax.swing.JFrame {
         sidebarNav();
         navPanels();
 
-        createAssignTableUI();
+        assignTablePanel.setLayout(new BorderLayout());
+        assignTablePanel.removeAll();
+        assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
+        
+        //dagdag ko muna may susubukan lang
+        System.out.println("Dashboard content size:" + contentPanel.getSize());
+        System.out.println("Assign Table card size:" + assignTablePanel.getSize());
+        assignTablePanel.revalidate();
+        assignTablePanel.repaint();
         createFloorPlanUI();
+        
+        guestListPanel.setLayout(new BorderLayout());
+        guestListPanel.removeAll();
+        guestListPanel.add(new GuestListPanel(), BorderLayout.CENTER);
+        guestListPanel.revalidate();
+        guestListPanel.repaint();
     }
 
     /**
@@ -878,7 +894,8 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel.add(guestLabel);
 
         // Guest Dropdown
-        JComboBox<String> guestDropdown = new JComboBox<>();
+        
+        guestDropdown = new JComboBox<>();
         guestDropdown.addItem("Choose a guest");
         guestDropdown.setBounds(20, 140, 680, 40);
         guestDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 14));
