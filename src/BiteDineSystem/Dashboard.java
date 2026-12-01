@@ -117,7 +117,6 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel = new javax.swing.JPanel();
         floorPlanPanel = new javax.swing.JPanel();
         guestListPanel = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1078, 580));
@@ -604,24 +603,15 @@ public class Dashboard extends javax.swing.JFrame {
 
         contentPanel.add(floorPlanPanel, "card4");
 
-        jLabel9.setFont(new java.awt.Font("Ubuntu Sans Mono", 0, 48)); // NOI18N
-        jLabel9.setText("This is Guest List");
-
         javax.swing.GroupLayout guestListPanelLayout = new javax.swing.GroupLayout(guestListPanel);
         guestListPanel.setLayout(guestListPanelLayout);
         guestListPanelLayout.setHorizontalGroup(
             guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(guestListPanelLayout.createSequentialGroup()
-                .addGap(169, 169, 169)
-                .addComponent(jLabel9)
-                .addContainerGap(137, Short.MAX_VALUE))
+            .addGap(0, 792, Short.MAX_VALUE)
         );
         guestListPanelLayout.setVerticalGroup(
             guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(guestListPanelLayout.createSequentialGroup()
-                .addGap(218, 218, 218)
-                .addComponent(jLabel9)
-                .addContainerGap(303, Short.MAX_VALUE))
+            .addGap(0, 580, Short.MAX_VALUE)
         );
 
         contentPanel.add(guestListPanel, "card5");
@@ -866,43 +856,6 @@ public class Dashboard extends javax.swing.JFrame {
         hoverExit(btnGuestList);
     }//GEN-LAST:event_btnGuestListMouseExited
 
-    // Reclynn
-    private void createAssignTableUI() {
-
-        // Use absolute positioning for now
-        assignTablePanel.setLayout(null);
-
-        // Assign Table Title
-        JLabel AStitle = new JLabel("Assign Table");
-        AStitle.setBounds(20, 15, 400, 40);
-        AStitle.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        AStitle.setForeground(Colors.FP_DARK);
-        assignTablePanel.add(AStitle);
-
-        // Assign Table Subtitle
-        JLabel ASsubtitle = new JLabel("Assign tables to guests");
-        ASsubtitle.setBounds(20, 55, 400, 25);
-        ASsubtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        ASsubtitle.setForeground(Colors.FP_GRAY);
-        assignTablePanel.add(ASsubtitle);
-
-        // Guest Label
-        JLabel guestLabel = new JLabel("Select Guests");
-        guestLabel.setBounds(20, 110, 200, 25);
-        guestLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        guestLabel.setForeground(Colors.FP_DARK);
-        assignTablePanel.add(guestLabel);
-
-        // Guest Dropdown
-        
-        guestDropdown = new JComboBox<>();
-        guestDropdown.addItem("Choose a guest");
-        guestDropdown.setBounds(20, 140, 680, 40);
-        guestDropdown.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        assignTablePanel.add(guestDropdown);
-
-    }
-
     // Jake
     // Kept as fields so the functions can use them later
     private JPanel fpTables, fpDetails, fpAdd, fpRemove;
@@ -1134,7 +1087,6 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblArrival;
