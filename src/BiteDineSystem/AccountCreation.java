@@ -78,7 +78,6 @@ public class AccountCreation extends javax.swing.JFrame {
         setMaximumSize(new java.awt.Dimension(430, 441));
         setMinimumSize(new java.awt.Dimension(430, 441));
         setPreferredSize(new java.awt.Dimension(430, 333));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         loginUser.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         loginUser.setForeground(new java.awt.Color(153, 153, 153));
@@ -96,7 +95,6 @@ public class AccountCreation extends javax.swing.JFrame {
                 loginUserActionPerformed(evt);
             }
         });
-        getContentPane().add(loginUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 263, 50));
 
         btnShowConPass.setBackground(new java.awt.Color(40, 40, 40));
         btnShowConPass.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png"))); // NOI18N
@@ -105,7 +103,6 @@ public class AccountCreation extends javax.swing.JFrame {
                 btnShowConPassActionPerformed(evt);
             }
         });
-        getContentPane().add(btnShowConPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 260, -1, 50));
 
         btnShowPass.setBackground(new java.awt.Color(40, 40, 40));
         btnShowPass.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png"))); // NOI18N
@@ -114,7 +111,6 @@ public class AccountCreation extends javax.swing.JFrame {
                 btnShowPassActionPerformed(evt);
             }
         });
-        getContentPane().add(btnShowPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 160, -1, 50));
 
         loginPass.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         loginPass.setForeground(new java.awt.Color(153, 153, 153));
@@ -127,15 +123,12 @@ public class AccountCreation extends javax.swing.JFrame {
                 loginPassFocusLost(evt);
             }
         });
-        getContentPane().add(loginPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 160, 263, 50));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel1.setText("Username");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 30, -1, -1));
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel2.setText("Password");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 130, -1, -1));
 
         btnCreate.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         btnCreate.setForeground(new java.awt.Color(255, 255, 255));
@@ -145,7 +138,6 @@ public class AccountCreation extends javax.swing.JFrame {
                 btnCreateActionPerformed(evt);
             }
         });
-        getContentPane().add(btnCreate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 330, 100, -1));
 
         btnDelete.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
@@ -155,11 +147,9 @@ public class AccountCreation extends javax.swing.JFrame {
                 btnDeleteActionPerformed(evt);
             }
         });
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 330, 100, -1));
 
         confirmPass.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         confirmPass.setText("Confirm Password");
-        getContentPane().add(confirmPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 230, -1, -1));
 
         loginConfirm.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         loginConfirm.setForeground(new java.awt.Color(153, 153, 153));
@@ -172,7 +162,6 @@ public class AccountCreation extends javax.swing.JFrame {
                 loginConfirmFocusLost(evt);
             }
         });
-        getContentPane().add(loginConfirm, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 260, 263, 50));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/return.png"))); // NOI18N
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -180,7 +169,73 @@ public class AccountCreation extends javax.swing.JFrame {
                 btnBackActionPerformed(evt);
             }
         });
-        getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(btnBack)
+                .addGap(38, 38, 38)
+                .addComponent(jLabel1))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(80, 80, 80)
+                .addComponent(loginUser, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(90, 90, 90)
+                .addComponent(jLabel2))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(80, 80, 80)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(loginPass, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(200, 200, 200)
+                        .addComponent(btnShowPass))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(90, 90, 90)
+                .addComponent(confirmPass))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(80, 80, 80)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(loginConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(200, 200, 200)
+                        .addComponent(btnShowConPass))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(100, 100, 100)
+                .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(btnCreate, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBack)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(jLabel1)))
+                .addGap(6, 6, 6)
+                .addComponent(loginUser, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addComponent(jLabel2)
+                .addGap(6, 6, 6)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(loginPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnShowPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addComponent(confirmPass)
+                .addGap(6, 6, 6)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(loginConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnShowConPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnDelete)
+                    .addComponent(btnCreate)))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
