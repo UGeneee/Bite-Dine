@@ -67,7 +67,7 @@ public class Login extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Sylfaen", 1, 48)); // NOI18N
         jLabel2.setText("Welcome");
 
-        loginUser.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        loginUser.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         loginUser.setForeground(new java.awt.Color(153, 153, 153));
         loginUser.setText("Username");
         loginUser.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -98,7 +98,7 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        loginPass.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        loginPass.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         loginPass.setForeground(new java.awt.Color(153, 153, 153));
         loginPass.setText("Password");
         loginPass.addFocusListener(new java.awt.event.FocusAdapter() {

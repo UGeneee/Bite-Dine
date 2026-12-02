@@ -1,5 +1,7 @@
 package BiteDineSystem;
 
+import Models.Colors;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
@@ -15,6 +17,8 @@ public class AssignTablePanel extends javax.swing.JPanel {
      */
     public AssignTablePanel() {
         initComponents();
+        setBackground(Colors.FP_CREAM);
+        assignTablePanel.setBackground(Colors.FP_CREAM);
     }
 
     /**

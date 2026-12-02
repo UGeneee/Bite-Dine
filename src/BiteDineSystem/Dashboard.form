@@ -751,6 +751,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="Add Guest"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAddGuestActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JSeparator" name="gSeparator">
                 </Component>

@@ -471,6 +471,11 @@ public class Dashboard extends javax.swing.JFrame {
         btnAddGuest.setForeground(new java.awt.Color(255, 255, 255));
         btnAddGuest.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/add.png"))); // NOI18N
         btnAddGuest.setText("Add Guest");
+        btnAddGuest.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddGuestActionPerformed(evt);
+            }
+        });
 
         lblGName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblGName.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -855,6 +860,11 @@ public class Dashboard extends javax.swing.JFrame {
     private void btnGuestListMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuestListMouseExited
         hoverExit(btnGuestList);
     }//GEN-LAST:event_btnGuestListMouseExited
+
+    private void btnAddGuestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddGuestActionPerformed
+        AddGuest addG = new AddGuest(this, true);
+        addG.setVisible(true);
+    }//GEN-LAST:event_btnAddGuestActionPerformed
 
     // Jake
     // Kept as fields so the functions can use them later
