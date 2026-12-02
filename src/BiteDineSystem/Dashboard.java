@@ -54,10 +54,6 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
         assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
-        
-        //dagdag ko muna may susubukan lang
-        System.out.println("Dashboard content size:" + contentPanel.getSize());
-        System.out.println("Assign Table card size:" + assignTablePanel.getSize());
         assignTablePanel.revalidate();
         assignTablePanel.repaint();
         createFloorPlanUI();
