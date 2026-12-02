@@ -49,10 +49,10 @@ public class Dashboard extends javax.swing.JFrame {
         assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
         
         //dagdag ko muna may susubukan lang
-        System.out.println("Dashboard content size:" + contentPanel.getSize());
-        System.out.println("Assign Table card size:" + assignTablePanel.getSize());
-        assignTablePanel.revalidate();
-        assignTablePanel.repaint();
+//        System.out.println("Dashboard content size:" + contentPanel.getSize());
+//        System.out.println("Assign Table card size:" + assignTablePanel.getSize());
+//        assignTablePanel.revalidate();
+//        assignTablePanel.repaint();
         createFloorPlanUI();
         
         guestListPanel.setLayout(new BorderLayout());
@@ -864,6 +864,9 @@ public class Dashboard extends javax.swing.JFrame {
     private void btnAddGuestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddGuestActionPerformed
         AddGuest addG = new AddGuest(this, true);
         addG.setVisible(true);
+        
+        this.toFront();
+        this.requestFocus();
     }//GEN-LAST:event_btnAddGuestActionPerformed
 
     // Jake
@@ -891,7 +894,7 @@ public class Dashboard extends javax.swing.JFrame {
         fpTables = fpBox(20, 100, 350, 200);
         fpTables.setLayout(new GridLayout(0, 2, 10, 10));   // 2 columns
         fpTables.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Colors.FP_BROWN, 1),
+                BorderFactory.createLineBorder(Colors.FP_BROWN, 2),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 
         String[] ids = {"T01", "T02", "T05", "T06", "T09", "T10"};
@@ -998,7 +1001,7 @@ public class Dashboard extends javax.swing.JFrame {
         JPanel p = new JPanel(null);
         p.setBounds(x, y, w, h);
         p.setBackground(Colors.FP_CREAM);
-        p.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 1));
+        p.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 2));
         return p;
     }
 
