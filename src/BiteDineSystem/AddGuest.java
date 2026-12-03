@@ -1,6 +1,8 @@
 package BiteDineSystem;
 
 import Models.Colors;
+import Models.Guest;
+import Models.GuestData;
 import java.awt.Color;
 import java.awt.Font;
 import java.time.LocalDateTime;
@@ -204,11 +206,11 @@ public class AddGuest extends javax.swing.JDialog {
         }
 
         // validation if contact has input
-        if (contactNo.isEmpty() || contactNo.equals("09XXXXXXXXX")) {
+        if (!contactNo.matches("\\d{11}")) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Please enter the guest's contact number.",
-                    "Missing Information",
+                    "Please enter a valid 11-digit contact number.",
+                    "Invalid Contact Number",
                     JOptionPane.WARNING_MESSAGE
             );
             contactField.requestFocus();
@@ -250,8 +252,22 @@ public class AddGuest extends javax.swing.JDialog {
 
         Dashboard dashboard = (Dashboard) getOwner();
 
-        // adds the field inputs
-        dashboard.addGuestEntry(name, party, arrivalTime, "Waiting");
+        Guest guest = new Guest(
+                name,
+                contactNo,
+                party,
+                arrivalTime,
+                "Waiting"
+        );
+
+        GuestData.addGuest(guest);
+
+        dashboard.addGuestEntry(
+                guest.getName(),
+                guest.getPartySize(),
+                guest.getArrivalTime(),
+                guest.getStatus()
+        );
 
         JOptionPane.showMessageDialog(
                 this,

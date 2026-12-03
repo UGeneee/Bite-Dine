@@ -1,6 +1,8 @@
 package BiteDineSystem;
 
 import Models.Colors;
+import Models.Guest;
+import Models.GuestData;
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDateTime;
@@ -44,6 +46,16 @@ public class Dashboard extends javax.swing.JFrame {
         sidebarNav();
         navPanels();
         setupGuestEntries();
+
+        // loads previously added guests
+        for (Guest guest : GuestData.getGuests()) {
+            addGuestEntry(
+                    guest.getName(),
+                    guest.getPartySize(),
+                    guest.getArrivalTime(),
+                    guest.getStatus()
+            );
+        }
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
@@ -700,6 +712,19 @@ public class Dashboard extends javax.swing.JFrame {
 
     private JPanel guestEntriesPanel;
 
+    public void addGuest(Guest guest) {
+        // saves guest information
+        GuestData.addGuest(guest);
+
+        // displays guest information
+        addGuestEntry(
+                guest.getName(),
+                guest.getPartySize(),
+                guest.getArrivalTime(),
+                guest.getStatus()
+        );
+    }
+
     private void setupGuestEntries() {
 
         gEntryPanel.removeAll();
@@ -812,9 +837,7 @@ public class Dashboard extends javax.swing.JFrame {
         gEntryPanel.repaint();
     }
 
-    public void addGuestEntry(String name, int partySize,
-            String arrivalTime, String status) {
-
+    public void addGuestEntry(String name, int partySize, String arrivalTime, String status) {
         // Guest row
         JPanel guestRow = new JPanel(new GridLayout(1, 4, 25, 0));
 
@@ -822,6 +845,8 @@ public class Dashboard extends javax.swing.JFrame {
         guestRow.setBorder(
                 BorderFactory.createEmptyBorder(5, 6, 5, 6)
         );
+
+        entryStatus.setForeground(Color.red);
 
         // Guest information
         JLabel nameLabel = createEntryLabel(name, entryName);
