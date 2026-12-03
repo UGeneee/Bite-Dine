@@ -11,5 +11,6 @@ public class Colors {
     public static final Color FP_CREAM = new Color(240, 237, 231);  // box background
     public static final Color FP_GRAY = new Color(115, 115, 115);  // small text
     public static final Color FP_BROWN2 = new Color(77, 62, 47); // btns
+    public static final Color FP_GRAYTEXT = new Color(153, 153, 153); // placeholder text
     
 }

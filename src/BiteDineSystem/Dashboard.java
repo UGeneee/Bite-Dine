@@ -43,7 +43,7 @@ public class Dashboard extends javax.swing.JFrame {
         labelUI();
         sidebarNav();
         navPanels();
-
+        
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
         assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);

@@ -176,7 +176,7 @@ public class Login extends javax.swing.JFrame {
         };
 
         for (JTextField field : fields) {
-            field.setForeground(Color.WHITE);
+            field.setForeground(Colors.FP_GRAYTEXT);
             field.setBackground(Colors.FP_BROWN);
         }
     }
@@ -287,7 +287,7 @@ public class Login extends javax.swing.JFrame {
         // placeholder text
         if (loginUser.getText().trim().isEmpty()) {
             loginUser.setText("Username");
-            loginUser.setForeground(Color.WHITE);
+            loginUser.setForeground(Colors.FP_GRAYTEXT);
         }
     }
 
@@ -310,7 +310,7 @@ public class Login extends javax.swing.JFrame {
         if (loginPass.getPassword().length == 0) {
             loginPass.setEchoChar((char) 0);
             loginPass.setText("Password");
-            loginPass.setForeground(Color.WHITE);
+            loginPass.setForeground(Colors.FP_GRAYTEXT);
         }
     }
 

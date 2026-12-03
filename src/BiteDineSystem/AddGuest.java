@@ -10,6 +10,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.Timer;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 /**
  *
@@ -31,10 +33,13 @@ public class AddGuest extends javax.swing.JDialog {
         getContentPane().setBackground(Colors.FP_CREAM);
         setResizable(false);
         setLocationRelativeTo(parent);
+        setFocusable(true);
+        requestFocusInWindow();
 
         panelUI();
         textUI();
         txtFieldUI();
+        guestPlaceholders();
         arrivalTime();
     }
 
@@ -51,7 +56,6 @@ public class AddGuest extends javax.swing.JDialog {
         hero = new javax.swing.JLabel();
         gName = new javax.swing.JLabel();
         contact = new javax.swing.JLabel();
-        status = new javax.swing.JLabel();
         partySize = new javax.swing.JLabel();
         arriTime = new javax.swing.JLabel();
         gNameField = new javax.swing.JTextField();
@@ -59,7 +63,6 @@ public class AddGuest extends javax.swing.JDialog {
         arriTimeField = new javax.swing.JTextField();
         partySizeField = new javax.swing.JTextField();
         btnSaveGuest = new javax.swing.JButton();
-        statusOptions = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -75,10 +78,6 @@ public class AddGuest extends javax.swing.JDialog {
         contact.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         contact.setText("Contact No");
 
-        status.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        status.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        status.setText("Status");
-
         partySize.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         partySize.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         partySize.setText("Party Size");
@@ -87,16 +86,16 @@ public class AddGuest extends javax.swing.JDialog {
         arriTime.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         arriTime.setText("Arrival Time");
 
-        gNameField.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        gNameField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         gNameField.setText("jTextField1");
 
-        contactField.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        contactField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         contactField.setText("jTextField1");
 
-        arriTimeField.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        arriTimeField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         arriTimeField.setText("jTextField1");
 
-        partySizeField.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        partySizeField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         partySizeField.setText("jTextField1");
 
         btnSaveGuest.setBackground(new java.awt.Color(77, 62, 47));
@@ -108,8 +107,6 @@ public class AddGuest extends javax.swing.JDialog {
                 btnSaveGuestActionPerformed(evt);
             }
         });
-
-        statusOptions.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout gPanelLayout = new javax.swing.GroupLayout(gPanel);
         gPanel.setLayout(gPanelLayout);
@@ -123,26 +120,21 @@ public class AddGuest extends javax.swing.JDialog {
                     .addGroup(gPanelLayout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(contact)
+                            .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(contactField)
+                                .addComponent(gName, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(gNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 91, Short.MAX_VALUE)
+                        .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(arriTimeField)
+                            .addComponent(btnSaveGuest, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(partySizeField)
                             .addGroup(gPanelLayout.createSequentialGroup()
-                                .addComponent(partySize)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, gPanelLayout.createSequentialGroup()
                                 .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(contact)
-                                    .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                        .addComponent(contactField)
-                                        .addComponent(gName, javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(gNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(partySizeField, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
-                                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, gPanelLayout.createSequentialGroup()
-                                        .addComponent(status)
-                                        .addGap(186, 186, 186))
-                                    .addComponent(arriTimeField)
-                                    .addComponent(statusOptions, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(arriTime)
-                                    .addComponent(btnSaveGuest, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
+                                    .addComponent(partySize))
+                                .addGap(145, 145, 145)))))
                 .addGap(20, 20, 20))
         );
         gPanelLayout.setVerticalGroup(
@@ -151,28 +143,24 @@ public class AddGuest extends javax.swing.JDialog {
                 .addContainerGap()
                 .addComponent(hero)
                 .addGap(18, 18, 18)
-                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(gName)
-                    .addComponent(status))
+                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(gName, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(partySize))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(gNameField)
-                    .addComponent(statusOptions))
+                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(partySizeField, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
+                    .addComponent(gNameField))
                 .addGap(18, 18, 18)
                 .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(arriTime)
                     .addComponent(contact))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(arriTimeField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(contactField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(partySize)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(partySizeField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSaveGuest))
-                .addContainerGap(101, Short.MAX_VALUE))
+                .addGroup(gPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(contactField, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
+                    .addComponent(arriTimeField))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                .addComponent(btnSaveGuest)
+                .addContainerGap(105, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -197,8 +185,43 @@ public class AddGuest extends javax.swing.JDialog {
 
     private void btnSaveGuestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveGuestActionPerformed
         this.dispose();
-        new Dashboard().setVisible(true); //remove once done testing this frame
     }//GEN-LAST:event_btnSaveGuestActionPerformed
+
+   
+    private void setPlaceholder(JTextField field, String placeholder) {
+
+        field.setText(placeholder);
+        field.setForeground(Colors.FP_GRAYTEXT);
+        field.setBackground(Colors.FP_BROWN);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+
+        field.addFocusListener(new FocusAdapter() {
+
+            @Override
+            public void focusGained(FocusEvent evt) {
+
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.WHITE);
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent evt) {
+
+                if (field.getText().trim().isEmpty()) {
+                    field.setText(placeholder);
+                    field.setForeground(Colors.FP_GRAYTEXT);
+                }
+            }
+        });
+    }
+
+    private void guestPlaceholders() {
+        setPlaceholder(gNameField, "Enter Guest Name");
+        setPlaceholder(contactField, "09XXXXXXXXX");
+        setPlaceholder(partySizeField, "Enter Party Size");
+    }
 
     private void panelUI() {
         gPanel.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 2));
@@ -229,8 +252,8 @@ public class AddGuest extends javax.swing.JDialog {
             gName,
             contact,
             partySize,
-            status,
-            arriTime,};
+            arriTime,
+        };
 
         for (JLabel labels : lbl) {
             labels.setFont(new Font("Segoe UI", Font.BOLD, 16));
@@ -246,11 +269,13 @@ public class AddGuest extends javax.swing.JDialog {
         arriTimeField.setCaretColor(new Color(225, 219, 210));
         arriTimeField.setFocusable(false);
 
-        Timer timer = new Timer(0, e -> {
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            arriTimeField.setText(currentDateTime.format(DateTimeFormatter.ofPattern("hh:mm a")).toUpperCase());
-        });
-        timer.start();
+        LocalDateTime currentDateTime = LocalDateTime.now();
+
+        arriTimeField.setText(
+                currentDateTime.format(
+                        DateTimeFormatter.ofPattern("hh:mm a")
+                ).toUpperCase()
+        );
     }
 
     /**
@@ -307,7 +332,5 @@ public class AddGuest extends javax.swing.JDialog {
     private javax.swing.JLabel hero;
     private javax.swing.JLabel partySize;
     private javax.swing.JTextField partySizeField;
-    private javax.swing.JLabel status;
-    private javax.swing.JComboBox<String> statusOptions;
     // End of variables declaration//GEN-END:variables
 }
