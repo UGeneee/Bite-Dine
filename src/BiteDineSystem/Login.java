@@ -5,6 +5,7 @@
 package BiteDineSystem;
 
 import Models.FileManager;
+import Models.Colors;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -35,26 +36,8 @@ public class Login extends javax.swing.JFrame {
         setResizable(false);
         setLocationRelativeTo(null);
 
-        loginPass.setText("Password");
-        loginPass.setEchoChar((char) 0);
-        loginPass.setForeground(Color.WHITE);
-        loginPass.setBackground(new Color(157, 138, 124));
-
-        loginUser.setForeground(Color.WHITE);
-        loginUser.setBackground(new Color(157, 138, 124));
-
-        btnLogin.setBackground(new Color(77, 62, 47));
-        btnLogin.setForeground(Color.WHITE);
-
-        btnShowPass.setOpaque(false);
-        btnShowPass.setContentAreaFilled(false);
-        btnShowPass.setBorderPainted(false);
-        btnShowPass.setFocusPainted(false);
-        btnShowPass.setSelected(false);
-        btnShowPass.setFocusable(false);
-
-        btnShowPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
-        
+        textFields();
+        buttonUI();
         FileManager.protectAccountsFile();
     }
 
@@ -80,13 +63,11 @@ public class Login extends javax.swing.JFrame {
         setBackground(new java.awt.Color(0, 153, 153));
         setMinimumSize(new java.awt.Dimension(876, 580));
         setPreferredSize(new java.awt.Dimension(876, 580));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Sylfaen", 1, 48)); // NOI18N
         jLabel2.setText("Welcome");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 150, -1, -1));
 
-        loginUser.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        loginUser.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         loginUser.setForeground(new java.awt.Color(153, 153, 153));
         loginUser.setText("Username");
         loginUser.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -97,7 +78,6 @@ public class Login extends javax.swing.JFrame {
                 loginUserFocusLost(evt);
             }
         });
-        getContentPane().add(loginUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 210, 263, 50));
 
         btnLogin.setBackground(new java.awt.Color(77, 62, 47));
         btnLogin.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
@@ -108,7 +88,6 @@ public class Login extends javax.swing.JFrame {
                 btnLoginActionPerformed(evt);
             }
         });
-        getContentPane().add(btnLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 330, 263, 47));
 
         btnShowPass.setBackground(new java.awt.Color(40, 40, 40));
         btnShowPass.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png"))); // NOI18N
@@ -118,9 +97,8 @@ public class Login extends javax.swing.JFrame {
                 btnShowPassActionPerformed(evt);
             }
         });
-        getContentPane().add(btnShowPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 270, 50, 50));
 
-        loginPass.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        loginPass.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         loginPass.setForeground(new java.awt.Color(153, 153, 153));
         loginPass.setText("Password");
         loginPass.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -131,18 +109,91 @@ public class Login extends javax.swing.JFrame {
                 loginPassFocusLost(evt);
             }
         });
-        getContentPane().add(loginPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 270, 263, 50));
 
         jLayeredPane1.setBackground(new java.awt.Color(77, 62, 47));
-        jLayeredPane1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/Bnd1.png"))); // NOI18N
-        jLayeredPane1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 580));
 
-        getContentPane().add(jLayeredPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        jLayeredPane1.setLayer(jLabel1, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        javax.swing.GroupLayout jLayeredPane1Layout = new javax.swing.GroupLayout(jLayeredPane1);
+        jLayeredPane1.setLayout(jLayeredPane1Layout);
+        jLayeredPane1Layout.setHorizontalGroup(
+            jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1)
+        );
+        jLayeredPane1Layout.setVerticalGroup(
+            jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 580, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jLayeredPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addComponent(jLabel2))
+                    .addComponent(loginUser, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(210, 210, 210)
+                        .addComponent(btnShowPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(loginPass, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLayeredPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(150, 150, 150)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(60, 60, 60)
+                        .addComponent(loginUser, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnShowPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(loginPass, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void textFields() {
+        loginPass.setText("Password");
+        loginPass.setEchoChar((char) 0);
+
+        JTextField[] fields = {
+            loginUser,
+            loginPass
+        };
+
+        for (JTextField field : fields) {
+            field.setForeground(Colors.FP_GRAYTEXT);
+            field.setBackground(Colors.FP_BROWN);
+        }
+    }
+
+    private void buttonUI() {
+        btnLogin.setBackground(new Color(77, 62, 47));
+        btnLogin.setForeground(Color.WHITE);
+
+        btnShowPass.setOpaque(false);
+        btnShowPass.setContentAreaFilled(false);
+        btnShowPass.setBorderPainted(false);
+        btnShowPass.setFocusPainted(false);
+        btnShowPass.setSelected(false);
+        btnShowPass.setFocusable(false);
+
+        btnShowPass.setIcon(new ImageIcon(getClass().getResource("/bite/dine/Resources/hidden.png")));
+    }
 
     private void btnShowPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowPassActionPerformed
         if (btnShowPass.isSelected()) {
@@ -236,7 +287,7 @@ public class Login extends javax.swing.JFrame {
         // placeholder text
         if (loginUser.getText().trim().isEmpty()) {
             loginUser.setText("Username");
-            loginUser.setForeground(Color.WHITE);
+            loginUser.setForeground(Colors.FP_GRAYTEXT);
         }
     }
 
@@ -249,7 +300,7 @@ public class Login extends javax.swing.JFrame {
             if (btnShowPass.isSelected()) {
                 loginPass.setEchoChar((char) 0);
             } else {
-               loginPass.setEchoChar('*');
+                loginPass.setEchoChar('*');
             }
         }
     }
@@ -259,7 +310,7 @@ public class Login extends javax.swing.JFrame {
         if (loginPass.getPassword().length == 0) {
             loginPass.setEchoChar((char) 0);
             loginPass.setText("Password");
-            loginPass.setForeground(Color.WHITE);
+            loginPass.setForeground(Colors.FP_GRAYTEXT);
         }
     }
 
