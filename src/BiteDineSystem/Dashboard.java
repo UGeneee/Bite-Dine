@@ -56,6 +56,8 @@ public class Dashboard extends javax.swing.JFrame {
                     guest.getStatus()
             );
         }
+        
+        updateTotalGuestsToday();
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
@@ -438,7 +440,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(resNum)
+                .addComponent(resNum, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblTotalGuest)
                 .addGap(20, 20, 20))
@@ -718,6 +720,13 @@ public class Dashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private JPanel guestEntriesPanel;
+
+    // updates total guests today
+    public void updateTotalGuestsToday() {
+        resNum.setText(
+                String.valueOf(GuestData.getTotalGuestsToday())
+        );
+    }
 
     public void addGuest(Guest guest) {
         // saves guest information
