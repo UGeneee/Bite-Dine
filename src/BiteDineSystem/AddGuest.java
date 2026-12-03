@@ -268,6 +268,8 @@ public class AddGuest extends javax.swing.JDialog {
                 guest.getArrivalTime(),
                 guest.getStatus()
         );
+        
+        dashboard.updateTotalGuestsToday();
 
         JOptionPane.showMessageDialog(
                 this,
