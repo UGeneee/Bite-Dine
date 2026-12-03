@@ -12,6 +12,7 @@ import javax.swing.JTextField;
 import javax.swing.Timer;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -184,10 +185,84 @@ public class AddGuest extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSaveGuestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveGuestActionPerformed
+        // takes the inputs from the field
+        String name = gNameField.getText().trim();
+        String contactNo = contactField.getText().trim();
+        String partyText = partySizeField.getText().trim();
+        String arrivalTime = arriTimeField.getText().trim();
+
+        // validation if guest name has input
+        if (name.isEmpty() || name.equals("Enter Guest Name")) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter the guest's name.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            gNameField.requestFocus();
+            return;
+        }
+
+        // validation if contact has input
+        if (contactNo.isEmpty() || contactNo.equals("09XXXXXXXXX")) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter the guest's contact number.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            contactField.requestFocus();
+            return;
+        }
+
+        // validation if party size has input
+        if (partyText.isEmpty() || partyText.equals("Enter Party Size")) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter the party size.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            partySizeField.requestFocus();
+            return;
+        }
+
+        // checks if the number contains any string
+        int party;
+
+        try {
+            party = Integer.parseInt(partyText);
+
+            if (party <= 0) {
+                throw new NumberFormatException();
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Party size must be a valid number greater than zero.",
+                    "Invalid Party Size",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            partySizeField.requestFocus();
+            return;
+        }
+
+        Dashboard dashboard = (Dashboard) getOwner();
+
+        // adds the field inputs
+        dashboard.addGuestEntry(name, party, arrivalTime, "Waiting");
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Guest successfully added!",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
         this.dispose();
     }//GEN-LAST:event_btnSaveGuestActionPerformed
 
-   
     private void setPlaceholder(JTextField field, String placeholder) {
 
         field.setText(placeholder);
@@ -252,8 +327,7 @@ public class AddGuest extends javax.swing.JDialog {
             gName,
             contact,
             partySize,
-            arriTime,
-        };
+            arriTime,};
 
         for (JLabel labels : lbl) {
             labels.setFont(new Font("Segoe UI", Font.BOLD, 16));
