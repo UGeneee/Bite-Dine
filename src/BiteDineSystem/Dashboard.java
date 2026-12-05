@@ -1,7 +1,7 @@
 package BiteDineSystem;
 
 import Models.Colors;
-import Models.FloorPlanFunction;
+//import Models.FloorPlanFunction;
 import Models.Guest;
 import Models.GuestData;
 import javax.swing.*;
@@ -1612,41 +1612,41 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_btnGuestListActionPerformed
 
     <<<<<<< HEAD
-    private void btnT02ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnT02ActionPerformed
+    private void btnT02ActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnT02ActionPerformed
+    }                                      
 
-    private void btnT03ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnT03ActionPerformed
+    private void btnT03ActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnT03ActionPerformed
+    }                                      
 
-    private void btnT04ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnT04ActionPerformed
+    private void btnT04ActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnT04ActionPerformed
+    }                                      
 
-    private void btnT05ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnT05ActionPerformed
+    private void btnT05ActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnT05ActionPerformed
+    }                                      
 
-    private void txtNumberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNumberActionPerformed
+    private void txtNumberActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtNumberActionPerformed
+    }                                         
 
-    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddActionPerformed
+    }                                      
 
-    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
+    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
-    }//GEN-LAST:event_cmbStatusActionPerformed
+    }                                         
 
-    private void cmbRemoveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRemoveActionPerformed
+    private void cmbRemoveActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
-    }//GEN-LAST:event_cmbRemoveActionPerformed
+    }                                         
 
-    private void btnActionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActionActionPerformed
+    private void btnActionActionPerformed(java.awt.event.ActionEvent evt) {                                          
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnActionActionPerformed
+    }                                         
 
     private void setActiveButton(JButton activeButton) {
         JButton[] btns = {
