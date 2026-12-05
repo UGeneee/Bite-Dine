@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -430,3 +431,11 @@ public class FloorPlanFunction {
     }
 }
 
+=======
+
+package Models;
+
+public class FloorPlanFunction {
+    
+}
+>>>>>>> 281b7a65808b4ffca9e80c16c57745f0d20f67f7
