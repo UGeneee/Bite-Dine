@@ -36,13 +36,15 @@ public class GuestListPanel extends javax.swing.JPanel {
         loadguestList();
     }
     
-    private void loadguestList(){
-    
+    public void loadguestList(){
         jPanel1.removeAll();
         
         for (Guest guest : GuestData.getGuests()) {
         
-            JPanel row = new JPanel(new GridBagLayout());
+            GridBagLayout rowLayout = new GridBagLayout();
+            rowLayout.columnWidths = new int[] {278, 32, 238, 90};
+            
+            JPanel row = new JPanel(rowLayout);
             row.setBackground(jPanel1.getBackground());
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
             
@@ -52,12 +54,13 @@ public class GuestListPanel extends javax.swing.JPanel {
             gbc.insets = new Insets(5, 8, 5, 8);
             
             JLabel name = new JLabel(guest.getName());
-            JLabel  party = new JLabel(String.valueOf(guest.getPartySize()));
+            name.setPreferredSize(new Dimension(250, 30));
+            JLabel party = new JLabel(String.valueOf(guest.getPartySize()));
             JLabel date = new JLabel(guest.getDate().toString());
-        //    JLabel feedback = new JLabel("");
+            JLabel feedback = new JLabel("");
             
-            JLabel[] labels = {name, party, date};
-            double[] widths = {0.29, 0.39, 0.22, 0.10};
+            JLabel[] labels = {name, party, date, feedback};
+            int[] widths = {287, 322, 400, 90};
             
             for (int i = 0; i< labels.length; i++) {
                 gbc.gridx = i;
@@ -150,13 +153,13 @@ public class GuestListPanel extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel7)
-                .addGap(169, 169, 169)
-                .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel8)
+                .addGap(164, 164, 164)
                 .addComponent(jLabel9)
-                .addGap(154, 154, 154)
+                .addGap(115, 115, 115)
                 .addComponent(jLabel10)
-                .addGap(23, 23, 23))
+                .addGap(35, 35, 35))
             .addComponent(jSeparator2)
         );
         jPanel1Layout.setVerticalGroup(
@@ -189,11 +192,11 @@ public class GuestListPanel extends javax.swing.JPanel {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel3)
-                        .addGap(147, 147, 147)
-                        .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel4)
+                        .addGap(151, 151, 151)
                         .addComponent(jLabel5)
-                        .addGap(165, 165, 165)
+                        .addGap(133, 133, 133)
                         .addComponent(jLabel6)
                         .addGap(65, 65, 65))))
         );

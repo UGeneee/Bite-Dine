@@ -721,6 +721,12 @@ public class Dashboard extends javax.swing.JFrame {
         );
     }
     
+    public void refreshGuestList() {
+        if (guestListView != null) {
+            guestListView.loadguestList();
+        }
+    }
+    
     public void refreshAssignTableDropDown() {
         assignTableView.refreshGuestDropDown();
     }

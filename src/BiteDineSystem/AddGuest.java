@@ -265,6 +265,8 @@ public class AddGuest extends javax.swing.JDialog {
            );
 
         GuestData.addGuest(guest);
+        
+        dashboard.refreshGuestList();
 
         dashboard.addGuestEntry(
                 guest.getName(),
