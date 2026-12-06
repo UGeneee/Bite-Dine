@@ -15,6 +15,7 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
  */
 public class Dashboard extends javax.swing.JFrame {
 
+    private GuestListPanel guestListView;
     private final String DASHBOARD = "DASHBOARD";
     private final String ASSIGN_TABLE = "ASSIGN_TABLE";
     private final String FLOOR_PLAN = "FLOOR_PLAN";
@@ -22,7 +23,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     private JButton activeButton;
     //klynn
-    private JComboBox<String> guestDropdown;
+    private AssignTablePanel assignTableView;
 
     /**
      * Creates new form Dashboard
@@ -61,18 +62,17 @@ public class Dashboard extends javax.swing.JFrame {
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
-        assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
+        assignTableView = new AssignTablePanel();
+        assignTablePanel.add(assignTableView, BorderLayout.CENTER);
 
-        //dagdag ko muna may susubukan lang
-//        System.out.println("Dashboard content size:" + contentPanel.getSize());
-//        System.out.println("Assign Table card size:" + assignTablePanel.getSize());
-//        assignTablePanel.revalidate();
-//        assignTablePanel.repaint();
+        assignTablePanel.revalidate();
+        assignTablePanel.repaint();
         createFloorPlanUI();
 
         guestListPanel.setLayout(new BorderLayout());
         guestListPanel.removeAll();
-        guestListPanel.add(new GuestListPanel(), BorderLayout.CENTER);
+        guestListView = new GuestListPanel();
+        guestListPanel.add(guestListView, BorderLayout.CENTER);
         guestListPanel.revalidate();
         guestListPanel.repaint();
     }
@@ -719,6 +719,10 @@ public class Dashboard extends javax.swing.JFrame {
         resNum.setText(
                 String.valueOf(GuestData.getTotalGuestsToday())
         );
+    }
+    
+    public void refreshAssignTableDropDown() {
+        assignTableView.refreshGuestDropDown();
     }
 
     public void addGuest(Guest guest) {

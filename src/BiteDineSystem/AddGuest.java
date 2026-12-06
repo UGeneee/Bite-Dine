@@ -15,6 +15,9 @@ import javax.swing.Timer;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import javax.swing.JOptionPane;
+import java.time.LocalDate;
+
+
 
 /**
  *
@@ -257,8 +260,9 @@ public class AddGuest extends javax.swing.JDialog {
                 contactNo,
                 party,
                 arrivalTime,
-                "Waiting"
-        );
+                "Waiting",
+                LocalDate.now()            
+           );
 
         GuestData.addGuest(guest);
 
@@ -270,6 +274,7 @@ public class AddGuest extends javax.swing.JDialog {
         );
         
         dashboard.updateTotalGuestsToday();
+        dashboard.refreshAssignTableDropDown();
 
         JOptionPane.showMessageDialog(
                 this,
