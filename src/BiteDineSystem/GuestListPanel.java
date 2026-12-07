@@ -19,6 +19,11 @@ import javax.swing.JSeparator;
  */
 public class GuestListPanel extends javax.swing.JPanel {
 
+    private static final int COL_NAME_WIDTH = 270;
+    private static final int COL_PARTY_WIDTH = 120;
+    private static final int COL_DATE_WIDTH = 180;
+    private static final int COL_FEEDBACK_WIDTH = 160;
+
     /**
      * Creates new form GuestListPanel
      */
@@ -78,10 +83,8 @@ public class GuestListPanel extends javax.swing.JPanel {
 
             jPanel1.add(row);
             jPanel1.add(new JSeparator());
-        }
 
-        jPanel1.revalidate();
-        jPanel1.repaint();
+        }
     }
 
     private JLabel copyLabel(JLabel template, String value) {
