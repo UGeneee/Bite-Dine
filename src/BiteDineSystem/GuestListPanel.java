@@ -4,19 +4,14 @@
  */
 package BiteDineSystem;
 
+import Models.Colors;
 import Models.Guest;
 import Models.GuestData;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
-import java.awt.Insets;
 
 /**
  *
@@ -34,6 +29,8 @@ public class GuestListPanel extends javax.swing.JPanel {
         jPanel1.setLayout(new BoxLayout(jPanel1, BoxLayout.Y_AXIS));
 
         loadguestList();
+
+        setBackground(Colors.FP_CREAM);
     }
 
     public void loadguestList() {
@@ -41,32 +38,43 @@ public class GuestListPanel extends javax.swing.JPanel {
 
         for (Guest guest : GuestData.getGuests()) {
 
-            GridBagLayout rowLayout = new GridBagLayout();
-            rowLayout.columnWidths = new int[]{278, 32, 238, 90};
-
-            JPanel row = new JPanel(rowLayout);
+            JPanel row = new JPanel();
             row.setBackground(jPanel1.getBackground());
-            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-
-            GridBagConstraints gbc = new GridBagConstraints();
-            gbc.fill = GridBagConstraints.HORIZONTAL;
-            gbc.anchor = GridBagConstraints.WEST;
-            gbc.insets = new Insets(5, 8, 5, 8);
 
             JLabel name = copyLabel(listName, guest.getName());
             JLabel party = copyLabel(listParty, String.valueOf(guest.getPartySize()));
             JLabel date = copyLabel(listDate, guest.getDate().toString());
 
-            JLabel[] labels = {name, party, date};
-            int[] widths = {287, 322, 400};
+            javax.swing.GroupLayout rowLayout
+                    = new javax.swing.GroupLayout(row);
 
-            for (int i = 0; i < labels.length; i++) {
-                gbc.gridx = i;
-                gbc.gridy = 0;
-                gbc.weightx = widths[i];
+            row.setLayout(rowLayout);
 
-                row.add(labels[i], gbc);
-            }
+            rowLayout.setHorizontalGroup(
+                    rowLayout.createSequentialGroup()
+                            .addGap(6)
+                            .addComponent(name, 160, 160, 160)
+                            .addGap(100)
+                            .addComponent(party, 160, 160, 160)
+                            .addGap(101)
+                            .addComponent(date, 158, 158, 158)
+                            .addContainerGap(0, Short.MAX_VALUE)
+            );
+
+            rowLayout.setVerticalGroup(
+                    rowLayout.createSequentialGroup()
+                            .addGap(5)
+                            .addGroup(rowLayout.createParallelGroup(
+                                    javax.swing.GroupLayout.Alignment.BASELINE
+                            )
+                                    .addComponent(name)
+                                    .addComponent(party)
+                                    .addComponent(date)
+                            )
+                            .addContainerGap(5, Short.MAX_VALUE)
+            );
+
+            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
             jPanel1.add(row);
             jPanel1.add(new JSeparator());
@@ -101,15 +109,17 @@ public class GuestListPanel extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jPanel1 = new javax.swing.JPanel();
+        jSeparator2 = new javax.swing.JSeparator();
         listName = new javax.swing.JLabel();
         listParty = new javax.swing.JLabel();
         listDate = new javax.swing.JLabel();
-        jSeparator2 = new javax.swing.JSeparator();
+        tGName = new javax.swing.JLabel();
+        tParty = new javax.swing.JLabel();
+        tDate = new javax.swing.JLabel();
+
+        setBackground(new java.awt.Color(240, 237, 231));
 
         jLabel1.setBackground(new java.awt.Color(0, 0, 0));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -119,59 +129,66 @@ public class GuestListPanel extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(67, 32, 18));
         jLabel2.setText("History of Guests");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel3.setText("Guest Name");
-
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel4.setText("Total Party");
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel5.setText("Date");
-
         jSeparator1.setBackground(new java.awt.Color(89, 92, 94));
         jSeparator1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
         jSeparator1.setPreferredSize(new java.awt.Dimension(750, 10));
 
+        jPanel1.setBackground(new java.awt.Color(240, 237, 231));
         jPanel1.setForeground(new java.awt.Color(240, 237, 231));
 
         listName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        listName.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         listName.setText("Name");
 
         listParty.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        listParty.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         listParty.setText("Party");
 
         listDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        listDate.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         listDate.setText("Date");
+        listDate.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(listName)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(listParty)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(listDate)
-                .addGap(35, 35, 35))
             .addComponent(jSeparator2)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(listName, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(129, 129, 129)
+                .addComponent(listParty, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(listDate, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(5, 5, 5)
+                .addGap(11, 11, 11)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(listName)
                     .addComponent(listParty)
                     .addComponent(listDate))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(405, Short.MAX_VALUE))
         );
+
+        tGName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tGName.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tGName.setText("Guest Name");
+        tGName.setToolTipText("");
+
+        tParty.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tParty.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        tParty.setText("Total Party");
+        tParty.setToolTipText("");
+
+        tDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tDate.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        tDate.setText("Date");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -181,19 +198,23 @@ public class GuestListPanel extends javax.swing.JPanel {
                 .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jSeparator1, javax.swing.GroupLayout.DEFAULT_SIZE, 742, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel1))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap(12, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel4)
-                        .addGap(284, 284, 284)
-                        .addComponent(jLabel5)
-                        .addGap(44, 44, 44))))
+                        .addGap(6, 6, 6)
+                        .addComponent(tGName, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(100, 100, 100)
+                        .addComponent(tParty, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(70, 70, 70)
+                        .addComponent(tDate, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -202,11 +223,11 @@ public class GuestListPanel extends javax.swing.JPanel {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
-                .addGap(18, 18, 18)
+                .addGap(9, 9, 9)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel5))
+                    .addComponent(tGName)
+                    .addComponent(tParty)
+                    .addComponent(tDate))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(13, 13, 13)
@@ -219,14 +240,14 @@ public class GuestListPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JLabel listDate;
     private javax.swing.JLabel listName;
     private javax.swing.JLabel listParty;
+    private javax.swing.JLabel tDate;
+    private javax.swing.JLabel tGName;
+    private javax.swing.JLabel tParty;
     // End of variables declaration//GEN-END:variables
 }
