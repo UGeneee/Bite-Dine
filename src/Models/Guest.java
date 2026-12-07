@@ -1,5 +1,8 @@
 package Models;
 
+import java.time.LocalDate;
+
+
 public class Guest {
 
     private String name;
@@ -7,15 +10,17 @@ public class Guest {
     private int partySize;
     private String arrivalTime;
     private String status;
+    private LocalDate date;
 
     public Guest(String name, String contactNo, int partySize,
-            String arrivalTime, String status) {
+            String arrivalTime, String status, LocalDate date) {
 
         this.name = name;
         this.contactNo = contactNo;
         this.partySize = partySize;
         this.arrivalTime = arrivalTime;
         this.status = status;
+        this.date = date;
     }
 
     // get guest information
@@ -37,6 +42,10 @@ public class Guest {
 
     public String getStatus() {
         return status;
+    }
+    
+    public LocalDate getDate() {
+        return date;
     }
 
     // update guest status
