@@ -15,7 +15,7 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
  */
 public class Dashboard extends javax.swing.JFrame {
 
-    private GuestListPanel guestListView;
+    private final GuestListPanel guestListView;
     private final String DASHBOARD = "DASHBOARD";
     private final String ASSIGN_TABLE = "ASSIGN_TABLE";
     private final String FLOOR_PLAN = "FLOOR_PLAN";
@@ -23,7 +23,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     private JButton activeButton;
     //klynn
-    private AssignTablePanel assignTableView;
+    private final AssignTablePanel assignTableView;
 
     /**
      * Creates new form Dashboard
