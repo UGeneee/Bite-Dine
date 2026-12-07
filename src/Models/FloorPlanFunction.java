@@ -429,4 +429,16 @@ public class FloorPlanFunction {
         }
         return count;
     }
+    
+    public String[] getAvailableTables() {
+        java.util.ArrayList<String> available = new java.util.ArrayList<>();
+        
+        for (TableData t : tables.values()) {
+            if (t.status.equals(AVAILABLE)) {
+                available.add(t.id);
+            }
+        }
+        
+        return available.toArray(new String[0]);
+    }
 }

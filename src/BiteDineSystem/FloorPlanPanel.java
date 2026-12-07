@@ -10,15 +10,23 @@ import Models.FloorPlanFunction;
  * @author jaked
  */
 public class FloorPlanPanel extends javax.swing.JPanel {
+    
+    //added by klynn 
+    private FloorPlanFunction floorPlanFunction;
 
     /**
      * Creates new form FloorPlanPanel
      */
     public FloorPlanPanel() {
         initComponents();
-        new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, txtNumber, txtCapacity, btnAdd, btnRemove);
+        floorPlanFunction = new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, txtNumber, txtCapacity, btnAdd, btnRemove);
+        //new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, txtNumber, txtCapacity, btnAdd, btnRemove);
+    
     }
-
+        
+    public FloorPlanFunction getFloorPlanFunction() {
+            return floorPlanFunction;
+        }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

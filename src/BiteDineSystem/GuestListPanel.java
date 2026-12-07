@@ -23,57 +23,99 @@ import java.awt.Insets;
  * @author Jason Yuri
  */
 public class GuestListPanel extends javax.swing.JPanel {
+    
+    private static final int COL_NAME_WIDTH = 270;
+    private static final int COL_PARTY_WIDTH = 120;
+    private static final int COL_DATE_WIDTH = 180;
+    private static final int COL_FEEDBACK_WIDTH = 160;
 
     /**
      * Creates new form GuestListPanel
      */
-    public GuestListPanel() {
-        initComponents(); 
-   
+public GuestListPanel() {
+        initComponents();
+
+        // Gawing V-box ang jPanel1 para doon ilagay ang header, separator, at rows
         jPanel1.removeAll();
         jPanel1.setLayout(new BoxLayout(jPanel1, BoxLayout.Y_AXIS));
-        
+
         loadguestList();
     }
-    
-    public void loadguestList(){
+
+    private void setColumnWidth(JLabel label, int width, int horizontalAlignment) {
+        label.setHorizontalAlignment(horizontalAlignment);
+        Dimension size = new Dimension(width, 30);
+        label.setPreferredSize(size);
+        label.setMinimumSize(size);
+        label.setMaximumSize(size);
+    }
+
+    public void loadguestList() {
         jPanel1.removeAll();
-        
+
+        // 1. Header Row (nasa loob ng jPanel1 para hindi maputol)
+        JPanel headerRow = new JPanel();
+        headerRow.setLayout(new BoxLayout(headerRow, BoxLayout.X_AXIS));
+        headerRow.setBackground(jPanel1.getBackground());
+        headerRow.setMaximumSize(new Dimension(750, 35));
+        headerRow.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        headerRow.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 8, 5, 8));
+
+        setColumnWidth(jLabel3, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
+        setColumnWidth(jLabel4, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(jLabel5, COL_DATE_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(jLabel6, COL_FEEDBACK_WIDTH, javax.swing.SwingConstants.RIGHT);
+
+        headerRow.add(jLabel3);
+        headerRow.add(jLabel4);
+        headerRow.add(jLabel5);
+        headerRow.add(jLabel6);
+
+        jPanel1.add(headerRow);
+
+        // 2. Line sa ilalim ng Header
+        jSeparator1.setMaximumSize(new Dimension(750, 5));
+        jSeparator1.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        jPanel1.add(jSeparator1);
+
+        // 3. Guest Rows
         for (Guest guest : GuestData.getGuests()) {
-        
-            GridBagLayout rowLayout = new GridBagLayout();
-            rowLayout.columnWidths = new int[] {278, 32, 238, 90};
-            
-            JPanel row = new JPanel(rowLayout);
+            JPanel row = new JPanel();
+            row.setLayout(new BoxLayout(row, BoxLayout.X_AXIS));
             row.setBackground(jPanel1.getBackground());
-            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-            
-            GridBagConstraints gbc = new GridBagConstraints();
-            gbc.fill = GridBagConstraints.HORIZONTAL;
-            gbc.anchor = GridBagConstraints.WEST;
-            gbc.insets = new Insets(5, 8, 5, 8);
-            
+            row.setMaximumSize(new Dimension(750, 40));
+            row.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+            row.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8));
+
             JLabel name = new JLabel(guest.getName());
-            name.setPreferredSize(new Dimension(250, 30));
             JLabel party = new JLabel(String.valueOf(guest.getPartySize()));
             JLabel date = new JLabel(guest.getDate().toString());
             JLabel feedback = new JLabel("");
-            
-            JLabel[] labels = {name, party, date, feedback};
-            int[] widths = {287, 322, 400, 90};
-            
-            for (int i = 0; i< labels.length; i++) {
-                gbc.gridx = i;
-                gbc.gridy = 0;
-                gbc.weightx = widths[i];
-                
-                labels[i].setFont(new Font("Segoe UI", Font.PLAIN, 18));
-                row.add(labels[i], gbc);
-            }
 
-             jPanel1.add(row);
-             jPanel1.add(new JSeparator());
+            Font rowFont = new Font("Segoe UI", Font.PLAIN, 18);
+            name.setFont(rowFont);
+            party.setFont(rowFont);
+            date.setFont(rowFont);
+            feedback.setFont(rowFont);
+
+            setColumnWidth(name, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
+            setColumnWidth(party, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
+            setColumnWidth(date, COL_DATE_WIDTH, javax.swing.SwingConstants.CENTER);
+            setColumnWidth(feedback, COL_FEEDBACK_WIDTH, javax.swing.SwingConstants.RIGHT);
+
+            row.add(name);
+            row.add(party);
+            row.add(date);
+            row.add(feedback);
+
+            JSeparator sep = new JSeparator();
+            sep.setMaximumSize(new Dimension(750, 2));
+            sep.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+
+            jPanel1.add(row);
+            jPanel1.add(sep);
         }
+
         jPanel1.revalidate();
         jPanel1.repaint();
     }

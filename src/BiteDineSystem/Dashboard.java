@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 
+
 /**
  *
  * @author Acer
@@ -24,6 +25,7 @@ public class Dashboard extends javax.swing.JFrame {
     private JButton activeButton;
     //klynn
     private AssignTablePanel assignTableView;
+    private FloorPlanPanel floorPlanView;
 
     /**
      * Creates new form Dashboard
@@ -59,21 +61,24 @@ public class Dashboard extends javax.swing.JFrame {
         }
         
         updateTotalGuestsToday();
+        
+        floorPlanPanel.setLayout(new BorderLayout());
+        floorPlanPanel.removeAll();
+        floorPlanView = new FloorPlanPanel();
+        floorPlanPanel.add(floorPlanView, BorderLayout.CENTER);
+        floorPlanPanel.revalidate();
+        floorPlanPanel.repaint();
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
 
-        assignTableView = new AssignTablePanel();
+        assignTableView = new AssignTablePanel(floorPlanView.getFloorPlanFunction());
         assignTablePanel.add(assignTableView, BorderLayout.CENTER);
 
         assignTablePanel.revalidate();
         assignTablePanel.repaint();
 
-        floorPlanPanel.setLayout(new BorderLayout());
-        floorPlanPanel.removeAll();
-        floorPlanPanel.add(new FloorPlanPanel(), BorderLayout.CENTER);
-        floorPlanPanel.revalidate();
-        floorPlanPanel.repaint();
+        
 
 
         guestListPanel.setLayout(new BorderLayout());

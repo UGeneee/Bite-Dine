@@ -3,6 +3,7 @@ package BiteDineSystem;
 import Models.Colors;
 import Models.Guest;
 import Models.GuestData;
+import Models.FloorPlanFunction;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -13,17 +14,110 @@ import Models.GuestData;
  *
  */
 public class AssignTablePanel extends javax.swing.JPanel {
+    
+private static final int COL_NAME_WIDTH = 280;
+private static final int COL_PARTY_WIDTH = 120;
+private static final int COL_TABLE_WIDTH = 130;
+private static final int COL_TIME_WIDTH = 160;
 
     /**
      * Creates new form AssignTablePanel
      */
-    public AssignTablePanel() {
-        initComponents();
-        setBackground(Colors.FP_CREAM);
-        assignTablePanel.setBackground(Colors.FP_CREAM);
-        
-        loadGuestDropDown();
+    private FloorPlanFunction floorPlanFunction;
+
+public AssignTablePanel(FloorPlanFunction floorPlanFunction) {
+    initComponents();
+    
+    this.floorPlanFunction = floorPlanFunction;
+    
+    jPanel1.removeAll();
+    jPanel1.setLayout(new java.awt.BorderLayout(0, 5));
+    
+    
+    javax.swing.JPanel headerPanel = new javax.swing.JPanel();
+    headerPanel.setLayout(new javax.swing.BoxLayout(headerPanel, javax.swing.BoxLayout.Y_AXIS));
+    headerPanel.setBackground(Colors.FP_CREAM);
+    
+    jLabel1.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+    headerPanel.add(jLabel1);
+    headerPanel.add(javax.swing.Box.createVerticalStrut(12));
+
+    javax.swing.JPanel columns = new javax.swing.JPanel();
+    columns.setLayout(new javax.swing.BoxLayout(columns, javax.swing.BoxLayout.X_AXIS));
+    columns.setBackground(Colors.FP_CREAM);
+    columns.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 6, 4, 6));
+
+    setColumnWidth(jLabel2, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
+    setColumnWidth(jLabel7, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
+    setColumnWidth(jLabel8, COL_TABLE_WIDTH, javax.swing.SwingConstants.CENTER);
+    setColumnWidth(jLabel9, COL_TIME_WIDTH, javax.swing.SwingConstants.RIGHT);
+
+    columns.add(jLabel2);
+    columns.add(jLabel7);
+    columns.add(jLabel8);
+    columns.add(jLabel9);
+
+    columns.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+    columns.setMaximumSize(new java.awt.Dimension(
+            Integer.MAX_VALUE, columns.getPreferredSize().height));
+
+    headerPanel.add(columns);
+    headerPanel.add(jSeparator1);
+    
+    jPanel2.removeAll();
+    jPanel2.setLayout(new javax.swing.BoxLayout(
+            jPanel2, javax.swing.BoxLayout.Y_AXIS));
+    jPanel2.setBackground(Colors.FP_CREAM);
+    
+    javax.swing.JScrollPane scrollPane =
+            new javax.swing.JScrollPane(jPanel2);
+
+    scrollPane.setBorder(null);
+scrollPane.setVerticalScrollBarPolicy(
+        javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+scrollPane.setHorizontalScrollBarPolicy(
+        javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+scrollPane.getVerticalScrollBar().setPreferredSize(
+        new java.awt.Dimension(6, 0));
+
+scrollPane.getVerticalScrollBar().setUI(
+        new javax.swing.plaf.basic.BasicScrollBarUI() {
+
+    @Override
+    protected void configureScrollBarColors() {
+        thumbColor = new java.awt.Color(66, 48, 33);
+        trackColor = new java.awt.Color(240, 237, 231);
     }
+
+    @Override
+    protected javax.swing.JButton createDecreaseButton(int orientation) {
+        return createZeroButton();
+    }
+
+    @Override
+    protected javax.swing.JButton createIncreaseButton(int orientation) {
+        return createZeroButton();
+    }
+
+    private javax.swing.JButton createZeroButton() {
+        javax.swing.JButton button = new javax.swing.JButton();
+        button.setPreferredSize(new java.awt.Dimension(0, 0));
+        button.setMinimumSize(new java.awt.Dimension(0, 0));
+        button.setMaximumSize(new java.awt.Dimension(0, 0));
+        return button;
+    }
+});
+    scrollPane.getViewport().setBackground(Colors.FP_CREAM);
+
+    jPanel1.add(headerPanel, java.awt.BorderLayout.NORTH);
+    jPanel1.add(scrollPane, java.awt.BorderLayout.CENTER);
+
+    setBackground(Colors.FP_CREAM);
+    assignTablePanel.setBackground(Colors.FP_CREAM);
+
+    loadGuestDropDown();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -95,7 +189,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, assignTablePanelLayout.createSequentialGroup()
                         .addGap(14, 14, 14)
                         .addComponent(jLabel5)
-                        .addGap(0, 625, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, assignTablePanelLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
@@ -142,19 +236,19 @@ public class AssignTablePanel extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Current Table Assignments");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Guest Name");
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Party");
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Table");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Time Assigned");
 
@@ -178,18 +272,19 @@ public class AssignTablePanel extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jSeparator2)
-                .addContainerGap())
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(jLabel10)
-                .addGap(158, 158, 158)
-                .addComponent(jLabel11)
-                .addGap(161, 161, 161)
-                .addComponent(jLabel12)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel13)
-                .addGap(40, 40, 40))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jSeparator2)
+                        .addContainerGap())
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel11)
+                        .addGap(162, 162, 162)
+                        .addComponent(jLabel12)
+                        .addGap(132, 132, 132)
+                        .addComponent(jLabel13)
+                        .addGap(33, 33, 33))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -201,7 +296,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
                     .addComponent(jLabel13))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -212,14 +307,15 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
                         .addComponent(jLabel2)
-                        .addGap(167, 167, 167)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 203, Short.MAX_VALUE)
                         .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(134, 134, 134)
                         .addComponent(jLabel8)
-                        .addGap(167, 167, 167)
+                        .addGap(88, 88, 88)
                         .addComponent(jLabel9)
-                        .addGap(24, 24, 24))
+                        .addGap(34, 34, 34))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
@@ -254,14 +350,17 @@ public class AssignTablePanel extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(assignTablePanel, javax.swing.GroupLayout.DEFAULT_SIZE, 754, Short.MAX_VALUE)
+                .addGap(19, 19, 19)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel4)
-                    .addComponent(jLabel3)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel3)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(assignTablePanel, javax.swing.GroupLayout.DEFAULT_SIZE, 731, Short.MAX_VALUE)
+                            .addComponent(jButton5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(79, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -270,18 +369,49 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
-                .addGap(27, 27, 27)
+                .addGap(18, 18, 18)
                 .addComponent(assignTablePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        //TODO your codes here:
+        String guestName = (String) jComboBox1.getSelectedItem();
+        String tableId = (String) jComboBox2.getSelectedItem();
+        
+        if (guestName == null || tableId == null || guestName.equals("Select Guest") || tableId.equals("Select Available Table")) {
+        
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a guest and table." );
+            return;
+        }
+        
+        for (Guest guest : GuestData.getGuests()) {
+            if (guest.getName().equals(guestName)) {
+            
+                boolean assigned = floorPlanFunction.assignGuest(tableId, guestName, guest.getPartySize());
+                
+                if (assigned) {
+                    guest.setStatus("Seated");
+                    
+                    String time = java.time.LocalTime.now().format(
+                        java.time.format.DateTimeFormatter.ofPattern("hh:mm:a"));
+                        
+                        addAssignmentRow(guest.getName(), guest.getPartySize(), tableId, time);
+                    
+                    javax.swing.JOptionPane.showMessageDialog(this, "Table assigned successfully!");
+                    
+                    refreshGuestDropDown();
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Table is no longer available");
+                }
+                
+                break;
+            }
+        }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -299,9 +429,72 @@ public class AssignTablePanel extends javax.swing.JPanel {
         }
         }
     
+    private void loadTableDropDown() {
+        jComboBox2.removeAllItems();
+        jComboBox2.addItem("Select Available Table");
+        
+        String[] availableTables = floorPlanFunction.getAvailableTables();
+        
+        for (String table : availableTables ) {
+            jComboBox2.addItem(table);
+        }
+    }
+    
     public void refreshGuestDropDown() {
         loadGuestDropDown();
+        loadTableDropDown();
     }
+    
+    
+private void setColumnWidth(javax.swing.JLabel label, int width, int horizontalAlignment) {
+        label.setHorizontalAlignment(horizontalAlignment);
+        java.awt.Dimension size = new java.awt.Dimension(width, 28);
+        label.setPreferredSize(size);
+        label.setMinimumSize(size);
+        label.setMaximumSize(size);
+    }
+
+    private void addAssignmentRow(String guestName, int partySize, String tableId, String time) {
+        javax.swing.JPanel row = new javax.swing.JPanel();
+        row.setLayout(new javax.swing.BoxLayout(row, javax.swing.BoxLayout.X_AXIS));
+        row.setBackground(Colors.FP_CREAM);
+
+        javax.swing.JLabel name = new javax.swing.JLabel(guestName);
+        javax.swing.JLabel party = new javax.swing.JLabel(String.valueOf(partySize));
+        javax.swing.JLabel table = new javax.swing.JLabel(tableId);
+        javax.swing.JLabel assignedTime = new javax.swing.JLabel(time);
+
+        java.awt.Font font = new java.awt.Font("Segoe UI", 0, 18);
+        name.setFont(font);
+        party.setFont(font);
+        table.setFont(font);
+        assignedTime.setFont(font);
+
+        setColumnWidth(name, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
+        setColumnWidth(party, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(table, COL_TABLE_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(assignedTime, COL_TIME_WIDTH, javax.swing.SwingConstants.RIGHT);
+
+        row.add(name);
+        row.add(party);
+        row.add(table);
+        row.add(assignedTime);
+
+        row.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        row.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 35));
+
+        row.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, java.awt.Color.LIGHT_GRAY),
+                javax.swing.BorderFactory.createEmptyBorder(0, 6, 0, 6)
+        ));
+
+        jPanel2.add(row);
+        jPanel2.revalidate();
+        jPanel2.repaint();
+    }
+
+
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel assignTablePanel;
