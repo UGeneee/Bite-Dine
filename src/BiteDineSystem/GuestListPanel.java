@@ -81,10 +81,11 @@ public class GuestListPanel extends javax.swing.JPanel {
 
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
-            jPanel1.add(row);
-            jPanel1.add(new JSeparator());
+            jPanel1.add(new JSeparator(), 0);
+            jPanel1.add(row, 0);
 
         }
+
     }
 
     private JLabel copyLabel(JLabel template, String value) {

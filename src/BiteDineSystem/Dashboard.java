@@ -6,9 +6,9 @@ import Models.GuestData;
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javax.swing.plaf.basic.BasicScrollBarUI;
-
 
 /**
  *
@@ -52,16 +52,19 @@ public class Dashboard extends javax.swing.JFrame {
 
         // loads previously added guests
         for (Guest guest : GuestData.getGuests()) {
-            addGuestEntry(
-                    guest.getName(),
-                    guest.getPartySize(),
-                    guest.getArrivalTime(),
-                    guest.getStatus()
-            );
+
+            if (guest.getDate().equals(LocalDate.now())) {
+                addGuestEntry(
+                        guest.getName(),
+                        guest.getPartySize(),
+                        guest.getArrivalTime(),
+                        guest.getStatus()
+                );
+            }
         }
-        
+
         updateTotalGuestsToday();
-        
+
         floorPlanPanel.setLayout(new BorderLayout());
         floorPlanPanel.removeAll();
         floorPlanView = new FloorPlanPanel();
@@ -77,9 +80,6 @@ public class Dashboard extends javax.swing.JFrame {
 
         assignTablePanel.revalidate();
         assignTablePanel.repaint();
-
-        
-
 
         guestListPanel.setLayout(new BorderLayout());
         guestListPanel.removeAll();
@@ -732,28 +732,33 @@ public class Dashboard extends javax.swing.JFrame {
                 String.valueOf(GuestData.getTotalGuestsToday())
         );
     }
-    
+
     public void refreshGuestList() {
         if (guestListView != null) {
             guestListView.loadguestList();
         }
     }
-    
+
     public void refreshAssignTableDropDown() {
         assignTableView.refreshGuestDropDown();
     }
 
     public void addGuest(Guest guest) {
-        // saves guest information
+
+        // Saves guest information regardless of date
         GuestData.addGuest(guest);
 
-        // displays guest information
-        addGuestEntry(
-                guest.getName(),
-                guest.getPartySize(),
-                guest.getArrivalTime(),
-                guest.getStatus()
-        );
+        // Displays the guest only if added today
+        if (guest.getDate().equals(LocalDate.now())) {
+            addGuestEntry(
+                    guest.getName(),
+                    guest.getPartySize(),
+                    guest.getArrivalTime(),
+                    guest.getStatus()
+            );
+        }
+
+        updateTotalGuestsToday();
     }
 
     private void setupGuestEntries() {
@@ -923,8 +928,8 @@ public class Dashboard extends javax.swing.JFrame {
         separator.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // Add to guest container
-        guestEntriesPanel.add(guestRow);
-        guestEntriesPanel.add(separator);
+        guestEntriesPanel.add(separator, 0);
+        guestEntriesPanel.add(guestRow, 0);
 
         // Refresh
         guestEntriesPanel.revalidate();
@@ -1171,8 +1176,6 @@ public class Dashboard extends javax.swing.JFrame {
 
     // Jake
     // Kept as fields so the functions can use them later
-    
-
     /**
      * @param args the command line arguments
      */
