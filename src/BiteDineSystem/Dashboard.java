@@ -101,6 +101,9 @@ public class Dashboard extends javax.swing.JFrame {
         lblTime = new javax.swing.JLabel();
         lblLocal = new javax.swing.JLabel();
         contentPanel = new javax.swing.JPanel();
+        assignTablePanel = new javax.swing.JPanel();
+        floorPlanPanel = new javax.swing.JPanel();
+        guestListPanel = new javax.swing.JPanel();
         dashboardPanel = new javax.swing.JPanel();
         dashSubHero = new javax.swing.JLabel();
         dashHero = new javax.swing.JLabel();
@@ -135,9 +138,6 @@ public class Dashboard extends javax.swing.JFrame {
         entryStatus = new javax.swing.JLabel();
         entryTime = new javax.swing.JLabel();
         gSeparator1 = new javax.swing.JSeparator();
-        assignTablePanel = new javax.swing.JPanel();
-        floorPlanPanel = new javax.swing.JPanel();
-        guestListPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1078, 580));
@@ -312,6 +312,45 @@ public class Dashboard extends javax.swing.JFrame {
         );
 
         contentPanel.setLayout(new java.awt.CardLayout());
+
+        javax.swing.GroupLayout assignTablePanelLayout = new javax.swing.GroupLayout(assignTablePanel);
+        assignTablePanel.setLayout(assignTablePanelLayout);
+        assignTablePanelLayout.setHorizontalGroup(
+            assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 807, Short.MAX_VALUE)
+        );
+        assignTablePanelLayout.setVerticalGroup(
+            assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 580, Short.MAX_VALUE)
+        );
+
+        contentPanel.add(assignTablePanel, "card3");
+
+        javax.swing.GroupLayout floorPlanPanelLayout = new javax.swing.GroupLayout(floorPlanPanel);
+        floorPlanPanel.setLayout(floorPlanPanelLayout);
+        floorPlanPanelLayout.setHorizontalGroup(
+            floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 807, Short.MAX_VALUE)
+        );
+        floorPlanPanelLayout.setVerticalGroup(
+            floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 580, Short.MAX_VALUE)
+        );
+
+        contentPanel.add(floorPlanPanel, "card4");
+
+        javax.swing.GroupLayout guestListPanelLayout = new javax.swing.GroupLayout(guestListPanel);
+        guestListPanel.setLayout(guestListPanelLayout);
+        guestListPanelLayout.setHorizontalGroup(
+            guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 807, Short.MAX_VALUE)
+        );
+        guestListPanelLayout.setVerticalGroup(
+            guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 580, Short.MAX_VALUE)
+        );
+
+        contentPanel.add(guestListPanel, "card5");
 
         dashSubHero.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         dashSubHero.setText("Overview of restaurant table status.");
@@ -653,45 +692,6 @@ public class Dashboard extends javax.swing.JFrame {
         );
 
         contentPanel.add(dashboardPanel, "card2");
-
-        javax.swing.GroupLayout assignTablePanelLayout = new javax.swing.GroupLayout(assignTablePanel);
-        assignTablePanel.setLayout(assignTablePanelLayout);
-        assignTablePanelLayout.setHorizontalGroup(
-            assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 807, Short.MAX_VALUE)
-        );
-        assignTablePanelLayout.setVerticalGroup(
-            assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 580, Short.MAX_VALUE)
-        );
-
-        contentPanel.add(assignTablePanel, "card3");
-
-        javax.swing.GroupLayout floorPlanPanelLayout = new javax.swing.GroupLayout(floorPlanPanel);
-        floorPlanPanel.setLayout(floorPlanPanelLayout);
-        floorPlanPanelLayout.setHorizontalGroup(
-            floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 807, Short.MAX_VALUE)
-        );
-        floorPlanPanelLayout.setVerticalGroup(
-            floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 580, Short.MAX_VALUE)
-        );
-
-        contentPanel.add(floorPlanPanel, "card4");
-
-        javax.swing.GroupLayout guestListPanelLayout = new javax.swing.GroupLayout(guestListPanel);
-        guestListPanel.setLayout(guestListPanelLayout);
-        guestListPanelLayout.setHorizontalGroup(
-            guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 807, Short.MAX_VALUE)
-        );
-        guestListPanelLayout.setVerticalGroup(
-            guestListPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 580, Short.MAX_VALUE)
-        );
-
-        contentPanel.add(guestListPanel, "card5");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
