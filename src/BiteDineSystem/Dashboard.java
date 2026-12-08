@@ -15,6 +15,7 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
  */
 public class Dashboard extends javax.swing.JFrame {
 
+    private final GuestListPanel guestListView;
     private final String DASHBOARD = "DASHBOARD";
     private final String ASSIGN_TABLE = "ASSIGN_TABLE";
     private final String FLOOR_PLAN = "FLOOR_PLAN";
@@ -22,7 +23,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     private JButton activeButton;
     //klynn
-    private JComboBox<String> guestDropdown;
+    private final AssignTablePanel assignTableView;
 
     /**
      * Creates new form Dashboard
@@ -61,6 +62,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
+
         assignTablePanel.add(new AssignTablePanel(), BorderLayout.CENTER);
         
         floorPlanPanel.setLayout(new BorderLayout());
@@ -72,9 +74,17 @@ public class Dashboard extends javax.swing.JFrame {
 //        assignTablePanel.revalidate();
 //        assignTablePanel.repaint();
 
+        assignTableView = new AssignTablePanel();
+        assignTablePanel.add(assignTableView, BorderLayout.CENTER);
+
+        assignTablePanel.revalidate();
+        assignTablePanel.repaint();
+
+
         guestListPanel.setLayout(new BorderLayout());
         guestListPanel.removeAll();
-        guestListPanel.add(new GuestListPanel(), BorderLayout.CENTER);
+        guestListView = new GuestListPanel();
+        guestListPanel.add(guestListView, BorderLayout.CENTER);
         guestListPanel.revalidate();
         guestListPanel.repaint();
     }
@@ -721,6 +731,16 @@ public class Dashboard extends javax.swing.JFrame {
         resNum.setText(
                 String.valueOf(GuestData.getTotalGuestsToday())
         );
+    }
+    
+    public void refreshGuestList() {
+        if (guestListView != null) {
+            guestListView.loadguestList();
+        }
+    }
+    
+    public void refreshAssignTableDropDown() {
+        assignTableView.refreshGuestDropDown();
     }
 
     public void addGuest(Guest guest) {

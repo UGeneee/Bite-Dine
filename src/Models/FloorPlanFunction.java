@@ -9,7 +9,10 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -35,6 +38,23 @@ public class FloorPlanFunction {
     public static final String OCCUPIED  = "Occupied";
     public static final String CLEANING  = "Cleaning";
 
+    // ---------- Guest statuses (must match the words your Guest List uses!) ----------
+    // If your groupmates use other words (example "Pending"), change them here only.
+    public static final String GUEST_WAITING = "Waiting";
+    public static final String GUEST_SEATED  = "Seated";
+    public static final String GUEST_DONE    = "Done";
+
+    // The floor can only hold this many tables, and no table seats more than this
+    public static final int MAX_TABLES   = 12;
+    public static final int MAX_CAPACITY = 12;
+
+    // The one Floor Plan of the program, so Assign Table can reach it
+    private static FloorPlanFunction instance;
+
+    public static FloorPlanFunction getInstance() {
+        return instance;   // null until the Floor Plan screen is created
+    }
+
     // ---------- Colors ----------
     private static final Color GREEN = new Color(79, 143, 63);    // Available
     private static final Color RED   = new Color(211, 70, 56);    // Occupied
@@ -48,6 +68,7 @@ public class FloorPlanFunction {
         String status;            // AVAILABLE, OCCUPIED or CLEANING
         String guestName = "";
         int partySize = 0;
+        Guest guest = null;       // the real guest from the Guest List (null = none)
         final JButton button;
 
         TableData(String id, int capacity, String status, JButton button) {
@@ -83,6 +104,7 @@ public class FloorPlanFunction {
             JTextField txtNumber, JTextField txtCapacity,
             JButton btnAdd, JButton btnRemove) {
 
+        instance = this;
         this.parent = parent;
         this.pnlTables = pnlTables;
         this.lblTableName = lblTableName;
@@ -110,13 +132,10 @@ public class FloorPlanFunction {
             if (c instanceof JButton) {
                 JButton b = (JButton) c;
                 String id = b.getText().trim();
-                String status = statusFromColor(b.getBackground());
 
-                TableData t = new TableData(id, startingCapacity(id), status, b);
-                if (OCCUPIED.equals(status)) {      // placeholder until Assign Table is connected
-                    t.guestName = "John Smith";
-                    t.partySize = 2;
-                }
+                // Every table starts Available. A table only becomes Occupied
+                // when a real guest is assigned from the Guest List.
+                TableData t = new TableData(id, startingCapacity(id), AVAILABLE, b);
                 tables.put(id, t);
                 setupTableButton(t);
             }
@@ -178,6 +197,9 @@ public class FloorPlanFunction {
     // =====================================================
     private void setupTableButton(TableData t) {
         JButton b = t.button;
+        b.setUI(new javax.swing.plaf.basic.BasicButtonUI());   // flat button: no Nimbus shine or edge
+        b.setOpaque(true);
+        b.setContentAreaFilled(true);
         b.setForeground(Color.WHITE);
         b.setFont(new Font("Segoe UI", Font.BOLD, 14));
         b.setFocusPainted(false);
@@ -189,7 +211,7 @@ public class FloorPlanFunction {
     private void paintTable(TableData t) {
         Color c = colorOf(t.status);
         t.button.setBackground(c);
-        t.button.setBorder(BorderFactory.createLineBorder(t == selected ? DARK : c, 3));
+        t.button.setBorder(BorderFactory.createLineBorder(c, 3));
     }
 
     private void selectTable(TableData t) {
@@ -245,7 +267,8 @@ public class FloorPlanFunction {
         } else {   // AVAILABLE
             lblGuestName.setText("");
             lblPartySize.setText("");
-            btnAction.setVisible(false);
+            btnAction.setText("Seat Guest");
+            btnAction.setVisible(true);
         }
     }
 
@@ -272,8 +295,17 @@ public class FloorPlanFunction {
             return;
         }
 
+        if (AVAILABLE.equals(selected.status)) {
+            seatGuestAtSelectedTable();     // pick a waiting guest for this table
+            return;
+        }
+
         if (OCCUPIED.equals(selected.status)) {
             selected.status = CLEANING;     // guest is done, table needs cleaning
+            if (selected.guest != null) {
+                selected.guest.setStatus(GUEST_DONE);
+            }
+            selected.guest = null;
             selected.guestName = "";
             selected.partySize = 0;
         } else if (CLEANING.equals(selected.status)) {
@@ -301,6 +333,7 @@ public class FloorPlanFunction {
 
         selected.status = newStatus;
         if (!OCCUPIED.equals(newStatus)) {    // only Occupied tables keep a guest
+            selected.guest = null;
             selected.guestName = "";
             selected.partySize = 0;
         }
@@ -335,6 +368,20 @@ public class FloorPlanFunction {
         if (num <= 0 || cap <= 0) {
             JOptionPane.showMessageDialog(parent, "Numbers must be greater than 0.",
                     "Invalid input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (cap > MAX_CAPACITY) {
+            JOptionPane.showMessageDialog(parent,
+                    "A table can seat at most " + MAX_CAPACITY + " guests.",
+                    "Invalid capacity", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (tables.size() >= MAX_TABLES) {
+            JOptionPane.showMessageDialog(parent,
+                    "The floor can only have " + MAX_TABLES + " tables.",
+                    "Floor is full", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -399,6 +446,70 @@ public class FloorPlanFunction {
     }
 
     // =====================================================
+    // SEAT A GUEST FROM THE GUEST LIST
+    // =====================================================
+
+    // Waiting guests whose party size is EXACTLY the table's capacity.
+    // Example: a table of 4 only shows parties of 4.
+    private List<Guest> guestsThatFit(int capacity) {
+        List<Guest> list = new ArrayList<>();
+        LocalDate today = LocalDate.now();
+        for (Guest g : GuestData.getGuests()) {
+            if (GUEST_WAITING.equalsIgnoreCase(g.getStatus())
+                    && g.getPartySize() == capacity
+                    && today.equals(g.getDate())) {
+                list.add(g);
+            }
+        }
+        return list;
+    }
+
+    private void seatGuestAtSelectedTable() {
+        List<Guest> fits = guestsThatFit(selected.capacity);
+        if (fits.isEmpty()) {
+            JOptionPane.showMessageDialog(parent,
+                    "No waiting guest has a party of " + selected.capacity + " for Table " + selected.id.substring(1)
+                    + ".",
+                    "No guest", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        String[] choices = new String[fits.size()];
+        for (int i = 0; i < fits.size(); i++) {
+            Guest g = fits.get(i);
+            choices[i] = g.getName() + "  -  party of " + g.getPartySize()
+                    + "  (arrived " + g.getArrivalTime() + ")";
+        }
+
+        Object pick = JOptionPane.showInputDialog(parent,
+                "Who will sit at Table " + selected.id.substring(1)
+                + " (capacity " + selected.capacity + ")?",
+                "Seat Guest", JOptionPane.PLAIN_MESSAGE, null, choices, choices[0]);
+        if (pick == null) {
+            return;   // Cancel
+        }
+
+        for (int i = 0; i < choices.length; i++) {
+            if (choices[i].equals(pick)) {
+                assignGuest(selected.id, fits.get(i));
+                return;
+            }
+        }
+    }
+
+    // Available tables whose capacity is EXACTLY the party size (for Assign Table).
+    // Example: party of 4 -> ["T03", "T04"]. Empty list = no matching table.
+    public List<String> getAvailableTableIds(int partySize) {
+        List<String> ids = new ArrayList<>();
+        for (TableData t : tables.values()) {
+            if (AVAILABLE.equals(t.status) && t.capacity == partySize) {
+                ids.add(t.id);
+            }
+        }
+        return ids;
+    }
+
+    // =====================================================
     // PUBLIC METHODS for the other screens (Assign Table, Dashboard counters)
     // =====================================================
 
@@ -419,6 +530,20 @@ public class FloorPlanFunction {
         return true;
     }
 
+    // Same as above but with the real Guest object: also marks the guest as Seated.
+    public boolean assignGuest(String tableId, Guest guest) {
+        TableData t = tables.get(tableId);
+        if (t == null || guest == null || guest.getPartySize() != t.capacity) {
+            return false;
+        }
+        if (!assignGuest(tableId, guest.getName(), guest.getPartySize())) {
+            return false;
+        }
+        t.guest = guest;
+        guest.setStatus(GUEST_SEATED);
+        return true;
+    }
+
     // The Dashboard counters can call this. Example: countByStatus(FloorPlanFunction.AVAILABLE)
     public int countByStatus(String status) {
         int count = 0;
@@ -430,3 +555,4 @@ public class FloorPlanFunction {
         return count;
     }
 }
+
