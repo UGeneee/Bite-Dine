@@ -1,6 +1,9 @@
 package BiteDineSystem;
 
+import javax.swing.JOptionPane;
+
 import Models.Colors;
+import Models.FileManager;
 import Models.Guest;
 import Models.GuestData;
 import Models.FloorPlanFunction;
@@ -115,6 +118,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
         assignTablePanel.setBackground(Colors.FP_CREAM);
 
         loadGuestDropDown();
+        loadTableDropDown();
     }
 
     /**
@@ -203,12 +207,12 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
@@ -307,7 +311,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 203, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 208, Short.MAX_VALUE)
                         .addComponent(jLabel7)
                         .addGap(134, 134, 134)
                         .addComponent(jLabel8)
@@ -393,7 +397,23 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 boolean assigned = floorPlanFunction.assignGuest(tableId, guestName, guest.getPartySize());
 
                 if (assigned) {
-                    guest.setStatus("Seated");
+                    if (!FileManager.updateGuestStatus(guest, "Seated")) {
+
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Unable to update guest status in the file.",
+                                "Update Failed",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+
+                        return;
+                    }
+
+                    Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+                    if (dashboard != null) {
+                        dashboard.updateGuestStatus(guest.getName(), "Seated", Colors.FP_GREEN);
+                    }
 
                     String time = java.time.LocalTime.now().format(
                             java.time.format.DateTimeFormatter.ofPattern("hh:mm:a"));
@@ -421,7 +441,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
         jComboBox1.addItem("Select Guest");
 
         for (Guest guest : GuestData.getGuests()) {
-            if (!guest.getStatus().equals("Seated")) {
+            if(guest.getDate().equals(java.time.LocalDate.now()) && !guest.getStatus().equals("Seated")) {
                 jComboBox1.addItem(guest.getName());
             }
         }

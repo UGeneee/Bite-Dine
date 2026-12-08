@@ -71,7 +71,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
 
         pnlMain.setBackground(new java.awt.Color(240, 237, 231));
-        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlTables.setBackground(new java.awt.Color(240, 237, 231));
         pnlTables.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
@@ -112,8 +111,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         btnT06.setText("T06");
         pnlTables.add(btnT06);
 
-        pnlMain.add(pnlTables, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 340, 210));
-
         pnlAdd.setBackground(new java.awt.Color(240, 237, 231));
         pnlAdd.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
         pnlAdd.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -147,8 +144,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         btnAdd.setOpaque(true);
         btnAdd.addActionListener(this::btnAddActionPerformed);
         pnlAdd.add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 160, -1, -1));
-
-        pnlMain.add(pnlAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 70, 340, 210));
 
         pnlDetails.setBackground(new java.awt.Color(240, 237, 231));
         pnlDetails.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
@@ -205,8 +200,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         lblGuestName.setForeground(new java.awt.Color(115, 115, 115));
         pnlDetails.add(lblGuestName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, 130, 20));
 
-        pnlMain.add(pnlDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, 340, 210));
-
         pnlRemove.setBackground(new java.awt.Color(240, 237, 231));
         pnlRemove.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
         pnlRemove.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -243,16 +236,51 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         jLabel5.setText("Select Table");
         pnlRemove.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
 
-        pnlMain.add(pnlRemove, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 300, 340, 210));
-
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(66, 48, 33));
         jLabel3.setText("Floor Plan");
-        pnlMain.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, -1, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jLabel4.setText("Select a table to manage its status");
-        pnlMain.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
+
+        javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
+        pnlMain.setLayout(pnlMainLayout);
+        pnlMainLayout.setHorizontalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addComponent(pnlTables, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(20, 20, 20)
+                        .addComponent(pnlAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addComponent(pnlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(20, 20, 20)
+                        .addComponent(pnlRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(130, Short.MAX_VALUE))
+        );
+        pnlMainLayout.setVerticalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addComponent(jLabel4)))
+                .addGap(8, 8, 8)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlTables, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(50, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -260,19 +288,13 @@ public class FloorPlanPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 870, Short.MAX_VALUE)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 870, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+                .addComponent(pnlMain, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 560, Short.MAX_VALUE)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 560, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+                .addComponent(pnlMain, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

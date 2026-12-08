@@ -80,7 +80,7 @@ public class AddGuest extends javax.swing.JDialog {
 
         contact.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         contact.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        contact.setText("Contact No");
+        contact.setText("Contact No.");
 
         partySize.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         partySize.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);

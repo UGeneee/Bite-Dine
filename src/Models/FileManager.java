@@ -80,7 +80,7 @@ public class FileManager {
 
         try {
             Files.createDirectories(GUEST_PATH.getParent());
-            
+
             GUEST_PATH.toFile().setWritable(true);
 
             try (BufferedWriter writer = Files.newBufferedWriter(
@@ -107,6 +107,65 @@ public class FileManager {
         } catch (IOException e) {
             System.out.println("Error saving guest: " + e.getMessage());
             return false;
+        } finally {
+            protectGuestsFile();
+        }
+    }
+
+    // Update an existing guest's status
+    public static boolean updateGuestStatus(Guest guest, String newStatus) {
+
+        try {
+            if (!Files.exists(GUEST_PATH)) {
+                return false;
+            }
+
+            ArrayList<String> records = new ArrayList<>(
+                    Files.readAllLines(GUEST_PATH, StandardCharsets.UTF_8));
+
+            boolean found = false;
+
+            for (int i = 0; i < records.size(); i++) {
+
+                String[] data = records.get(i).split(",", -1);
+
+                if (data.length == 6
+                        && data[0].equals(guest.getName())
+                        && data[1].equals(guest.getContactNo())
+                        && data[2].equals(String.valueOf(guest.getPartySize()))
+                        && data[3].equals(guest.getArrivalTime())
+                        && data[5].equals(guest.getDate().toString())) {
+
+                    data[4] = newStatus;
+
+                    records.set(i, String.join(",", data));
+
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                return false;
+            }
+
+            GUEST_PATH.toFile().setWritable(true);
+
+            Files.write(
+                    GUEST_PATH,
+                    records,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE);
+
+            guest.setStatus(newStatus);
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Error updating guest: " + e.getMessage());
+            return false;
+
         } finally {
             protectGuestsFile();
         }
