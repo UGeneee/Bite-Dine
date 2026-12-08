@@ -1,0 +1,8 @@
+// FORMAT: name, contactNo, partySize, arrivalTime, status, date
+-- START HERE --
+Ephraim Bonifacio,09123456789,12,05:41 PM,Waiting,2026-12-07
+Jake Dela Cruz,09123456789,3,05:50 PM,Waiting,2026-12-07
+Reclynn Regotia,09123456789,4,05:50 PM,Waiting,2026-12-07
+Neija Roman,09123456789,2,06:06 PM,Waiting,2026-12-07Yoyaa,09123456789,3,05:22 AM,Waiting,2026-12-08
+Yoyaa,09123456789,12,05:24 AM,Waiting,2026-12-08
+roraa,09123456789,2,05:24 AM,Waiting,2026-12-08

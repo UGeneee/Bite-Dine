@@ -17,8 +17,6 @@ import java.awt.event.FocusEvent;
 import javax.swing.JOptionPane;
 import java.time.LocalDate;
 
-
-
 /**
  *
  * @author Acer
@@ -261,11 +259,21 @@ public class AddGuest extends javax.swing.JDialog {
                 party,
                 arrivalTime,
                 "Waiting",
-                LocalDate.now()            
-           );
+                LocalDate.now()
+        );
 
-        GuestData.addGuest(guest);
-        
+        // Save guest to file
+        if (!GuestData.addGuest(guest)) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to save guest information. Please try again.",
+                    "Save Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        // Refresh dashboard and guest list
         dashboard.refreshGuestList();
 
         dashboard.addGuestEntry(
@@ -274,7 +282,7 @@ public class AddGuest extends javax.swing.JDialog {
                 guest.getArrivalTime(),
                 guest.getStatus()
         );
-        
+
         dashboard.updateTotalGuestsToday();
         dashboard.refreshAssignTableDropDown();
 
@@ -336,7 +344,7 @@ public class AddGuest extends javax.swing.JDialog {
         };
 
         for (JTextField fields : field) {
-            fields.setFont(new Font("Segoe UI", Font.PLAIN, 24));
+            fields.setFont(new Font("Segoe UI", Font.BOLD, 24));
 //            fields.setBackground(Colors.FP_CREAM);
             fields.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 2));
         }
@@ -355,7 +363,7 @@ public class AddGuest extends javax.swing.JDialog {
             arriTime,};
 
         for (JLabel labels : lbl) {
-            labels.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            labels.setFont(new Font("Segoe UI", Font.PLAIN, 16));
             labels.setForeground(Color.BLACK);
         }
     }

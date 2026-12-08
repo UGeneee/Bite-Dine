@@ -39,6 +39,7 @@ public class Login extends javax.swing.JFrame {
         textFields();
         buttonUI();
         FileManager.protectAccountsFile();
+        FileManager.protectGuestsFile();
     }
 
     /**
