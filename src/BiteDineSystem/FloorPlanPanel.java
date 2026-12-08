@@ -156,7 +156,7 @@ public class FloorPlanPanel extends javax.swing.JPanel {
 
         lblPartySize.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblPartySize.setForeground(new java.awt.Color(115, 115, 115));
-        pnlDetails.add(lblPartySize, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 140, 20));
+        pnlDetails.add(lblPartySize, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 140, 20));
 
         lblStatus.setBackground(new java.awt.Color(79, 143, 63));
         lblStatus.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
@@ -198,7 +198,7 @@ public class FloorPlanPanel extends javax.swing.JPanel {
 
         lblGuestName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblGuestName.setForeground(new java.awt.Color(115, 115, 115));
-        pnlDetails.add(lblGuestName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 120, 130, 20));
+        pnlDetails.add(lblGuestName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 140, 20));
 
         pnlRemove.setBackground(new java.awt.Color(240, 237, 231));
         pnlRemove.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
@@ -322,10 +322,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAddActionPerformed
 
-    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbStatusActionPerformed
-
     private void btnActionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnActionActionPerformed
@@ -341,6 +337,10 @@ public class FloorPlanPanel extends javax.swing.JPanel {
     private void btnT01ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnT01ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnT01ActionPerformed
+
+    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbStatusActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

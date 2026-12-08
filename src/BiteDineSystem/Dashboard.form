@@ -586,7 +586,7 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="jLabel8" max="32767" attributes="0"/>
                               <Component id="lblTotalGuest" pref="142" max="32767" attributes="0"/>
-                              <Component id="resNum" alignment="1" max="32767" attributes="0"/>
+                              <Component id="totalGuest" alignment="1" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
@@ -598,7 +598,7 @@
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="resNum" min="-2" pref="23" max="-2" attributes="0"/>
+                          <Component id="totalGuest" min="-2" pref="23" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="lblTotalGuest" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
@@ -619,7 +619,7 @@
                     <Property name="text" type="java.lang.String" value="Total Guest Today"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="resNum">
+                <Component class="javax.swing.JLabel" name="totalGuest">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Verdana" size="18" style="0"/>

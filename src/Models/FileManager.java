@@ -15,12 +15,13 @@ import java.util.ArrayList;
 public class FileManager {
 
     private static final Path ACCOUNT_PATH = Paths.get(
-            System.getProperty("user.dir"), "src", "Data", "Accounts.txt"
-    );
+            System.getProperty("user.dir"), "src", "Data", "Accounts.txt");
 
     private static final Path GUEST_PATH = Paths.get(
-            System.getProperty("user.dir"), "src", "Data", "Guests.txt"
-    );
+            System.getProperty("user.dir"), "src", "Data", "Guests.txt");
+
+    private static final Path TABLE_PATH = Paths.get(
+            System.getProperty("user.dir"), "src", "Data", "Tables.txt");
 
     private static final File file = ACCOUNT_PATH.toFile();
 
@@ -63,8 +64,7 @@ public class FileManager {
                 Files.setAttribute(
                         ACCOUNT_PATH,
                         "dos:hidden",
-                        true
-                );
+                        true);
             } catch (IOException e) {
                 System.out.println("Error: protectAccountFile() in FileManager");
             }
@@ -87,17 +87,15 @@ public class FileManager {
                     GUEST_PATH,
                     StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            )) {
+                    StandardOpenOption.APPEND)) {
 
                 writer.write(
                         guest.getName() + ","
-                        + guest.getContactNo() + ","
-                        + guest.getPartySize() + ","
-                        + guest.getArrivalTime() + ","
-                        + guest.getStatus() + ","
-                        + guest.getDate()
-                );
+                                + guest.getContactNo() + ","
+                                + guest.getPartySize() + ","
+                                + guest.getArrivalTime() + ","
+                                + guest.getStatus() + ","
+                                + guest.getDate());
 
                 writer.newLine();
             }
@@ -196,8 +194,7 @@ public class FileManager {
 
         try (BufferedReader reader = Files.newBufferedReader(
                 GUEST_PATH,
-                StandardCharsets.UTF_8
-        )) {
+                StandardCharsets.UTF_8)) {
 
             String line;
 
@@ -216,8 +213,7 @@ public class FileManager {
                             Integer.parseInt(data[2]),
                             data[3],
                             data[4],
-                            LocalDate.parse(data[5])
-                    );
+                            LocalDate.parse(data[5]));
 
                     loadedGuests.add(guest);
 
@@ -232,4 +228,66 @@ public class FileManager {
 
         return loadedGuests;
     }
+
+    // Save all table records
+    public static boolean saveTables(ArrayList<String> records) {
+        try {
+            Files.createDirectories(TABLE_PATH.getParent());
+
+            TABLE_PATH.toFile().setWritable(true);
+
+            Files.write(
+                    TABLE_PATH,
+                    records,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE);
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Error saving tables: " + e.getMessage());
+            return false;
+
+        } finally {
+            protectTablesFile();
+        }
+    }
+
+    // Load all table records
+    public static ArrayList<String> loadTables() {
+        ArrayList<String> records = new ArrayList<>();
+
+        if (!Files.exists(TABLE_PATH)) {
+            return records;
+        }
+
+        try {
+            records.addAll(Files.readAllLines(
+                    TABLE_PATH,
+                    StandardCharsets.UTF_8));
+
+        } catch (IOException e) {
+            System.out.println("Error loading tables: " + e.getMessage());
+        }
+
+        return records;
+    }
+
+    // Protect Tables.txt
+    public static void protectTablesFile() {
+        if (Files.exists(TABLE_PATH)) {
+            File tableFile = TABLE_PATH.toFile();
+
+            tableFile.setReadOnly();
+
+            try {
+                Files.setAttribute(TABLE_PATH, "dos:hidden", true);
+            } catch (IOException e) {
+                System.out.println("Error hiding Tables.txt: " + e.getMessage());
+            }
+        }
+    }
+
 }

@@ -1,6 +1,7 @@
 package BiteDineSystem;
 
 import Models.Colors;
+import Models.FloorPlanFunction;
 import Models.Guest;
 import Models.GuestData;
 import javax.swing.*;
@@ -53,7 +54,6 @@ public class Dashboard extends javax.swing.JFrame {
         navPanels();
         setupGuestEntries();
 
-
         // loads previously added guests
         for (Guest guest : GuestData.getGuests()) {
 
@@ -71,16 +71,15 @@ public class Dashboard extends javax.swing.JFrame {
         floorPlanPanel.setLayout(new BorderLayout());
         floorPlanPanel.removeAll();
         floorPlanView = new FloorPlanPanel();
+        refreshTableCounters();
         floorPlanPanel.add(floorPlanView, BorderLayout.CENTER);
         floorPlanPanel.revalidate();
         floorPlanPanel.repaint();
 
         assignTablePanel.setLayout(new BorderLayout());
         assignTablePanel.removeAll();
-
         assignTableView = new AssignTablePanel(floorPlanView.getFloorPlanFunction());
         assignTablePanel.add(assignTableView, BorderLayout.CENTER);
-
         assignTablePanel.revalidate();
         assignTablePanel.repaint();
 
@@ -133,7 +132,7 @@ public class Dashboard extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         lblReserved = new javax.swing.JPanel();
         lblTotalGuest = new javax.swing.JLabel();
-        resNum = new javax.swing.JLabel();
+        totalGuest = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         lblCleaning = new javax.swing.JPanel();
         lblCleanT = new javax.swing.JLabel();
@@ -337,7 +336,7 @@ public class Dashboard extends javax.swing.JFrame {
         );
         assignTablePanelLayout.setVerticalGroup(
             assignTablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 580, Short.MAX_VALUE)
+            .addGap(0, 586, Short.MAX_VALUE)
         );
 
         contentPanel.add(assignTablePanel, "card3");
@@ -350,7 +349,7 @@ public class Dashboard extends javax.swing.JFrame {
         );
         floorPlanPanelLayout.setVerticalGroup(
             floorPlanPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 580, Short.MAX_VALUE)
+            .addGap(0, 586, Short.MAX_VALUE)
         );
 
         contentPanel.add(floorPlanPanel, "card4");
@@ -462,10 +461,10 @@ public class Dashboard extends javax.swing.JFrame {
         lblTotalGuest.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotalGuest.setText("Total Guest Today");
 
-        resNum.setFont(new java.awt.Font("Verdana", 0, 18)); // NOI18N
-        resNum.setForeground(new java.awt.Color(255, 255, 255));
-        resNum.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        resNum.setText("0");
+        totalGuest.setFont(new java.awt.Font("Verdana", 0, 18)); // NOI18N
+        totalGuest.setForeground(new java.awt.Color(255, 255, 255));
+        totalGuest.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalGuest.setText("0");
 
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bite/dine/Resources/multi.png"))); // NOI18N
@@ -479,7 +478,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addGroup(lblReservedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblTotalGuest, javax.swing.GroupLayout.DEFAULT_SIZE, 142, Short.MAX_VALUE)
-                    .addComponent(resNum, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(totalGuest, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         lblReservedLayout.setVerticalGroup(
@@ -488,7 +487,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(resNum, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(totalGuest, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblTotalGuest)
                 .addGap(20, 20, 20))
@@ -704,7 +703,7 @@ public class Dashboard extends javax.swing.JFrame {
                     .addComponent(lblCleaning, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(27, 27, 27)
                 .addComponent(gListPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         contentPanel.add(dashboardPanel, "card2");
@@ -732,8 +731,21 @@ public class Dashboard extends javax.swing.JFrame {
 
     // updates total guests today
     public void updateTotalGuestsToday() {
-        resNum.setText(
+        totalGuest.setText(
                 String.valueOf(GuestData.getTotalGuestsToday()));
+    }
+
+    public void refreshTableCounters() {
+        FloorPlanFunction fp = floorPlanView.getFloorPlanFunction();
+
+        availNum.setText(String.valueOf(
+                fp.countByStatus(FloorPlanFunction.AVAILABLE)));
+
+        occuNum.setText(String.valueOf(
+                fp.countByStatus(FloorPlanFunction.OCCUPIED)));
+
+        cleanNum.setText(String.valueOf(
+                fp.countByStatus(FloorPlanFunction.CLEANING)));
     }
 
     public void refreshGuestList() {
@@ -744,6 +756,10 @@ public class Dashboard extends javax.swing.JFrame {
 
     public void refreshAssignTableDropDown() {
         assignTableView.refreshGuestDropDown();
+    }
+
+    public void refreshAssignTableOnly() {
+        assignTableView.refreshTableDropDown();
     }
 
     public void addGuest(Guest guest) {
@@ -889,8 +905,8 @@ public class Dashboard extends javax.swing.JFrame {
                 String.valueOf(partySize), entryParty);
         JLabel timeLabel = createEntryLabel(arrivalTime, entryTime);
         JLabel statusLabel = createEntryLabel(status, entryStatus);
-        
-        if (status.equals("Seated")) {
+
+        if (status.equals("Seated") || status.equals("Finished Dining")) {
             statusLabel.setForeground(Colors.FP_GREEN);
         } else {
             statusLabel.setForeground(Colors.FP_RED);
@@ -938,17 +954,15 @@ public class Dashboard extends javax.swing.JFrame {
         // Refresh
         guestEntriesPanel.revalidate();
         guestEntriesPanel.repaint();
-        
-        
+
     }
-    
+
     public void updateGuestStatus(String guestName, String status, Color color) {
         JLabel statusLabel = guestStatusLabels.get(guestName);
-        
+
         if (statusLabel != null) {
             statusLabel.setText(status);
             statusLabel.setForeground(color);
-            guestStatusLabels.remove(guestName);
         }
     }
 
@@ -980,10 +994,10 @@ public class Dashboard extends javax.swing.JFrame {
         gSeparator.setPreferredSize(new Dimension(0, 2));
 
         JLabel[] labels = {
-                lblAvailT,
-                lblOccuT,
-                lblCleanT,
-                lblTotalGuest
+            lblAvailT,
+            lblOccuT,
+            lblCleanT,
+            lblTotalGuest
         };
 
         for (JLabel lbl : labels) {
@@ -992,10 +1006,10 @@ public class Dashboard extends javax.swing.JFrame {
         }
 
         JLabel[] gLabels = {
-                lblGName,
-                lblTotalP,
-                lblArrival,
-                lblStatus
+            lblGName,
+            lblTotalP,
+            lblArrival,
+            lblStatus
         };
 
         for (JLabel lbl : gLabels) {
@@ -1009,7 +1023,7 @@ public class Dashboard extends javax.swing.JFrame {
         lblCleanT.setText("Cleaning Tables".toUpperCase());
 
         JButton[] btns = {
-                btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList, btnLogout, btnAddGuest
+            btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList, btnLogout, btnAddGuest
         };
 
         for (JButton btn : btns) {
@@ -1021,7 +1035,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     private void sidebarNav() {
         JButton[] btns = {
-                btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList
+            btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList
         };
 
         for (JButton button : btns) {
@@ -1051,7 +1065,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     private void setActiveButton(JButton selectedButton) {
         JButton[] btns = {
-                btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList
+            btnDashboard, btnFloorPlan, btnAssignTable, btnGuestList
         };
 
         activeButton = selectedButton;
@@ -1091,13 +1105,13 @@ public class Dashboard extends javax.swing.JFrame {
         gListPanel.setBorder(BorderFactory.createLineBorder(Colors.FP_BROWN, 2));
 
         JPanel[] panels = {
-                contentPanel,
-                dashboardPanel,
-                floorPlanPanel,
-                guestListPanel,
-                assignTablePanel,
-                gListPanel,
-                gEntryPanel
+            contentPanel,
+            dashboardPanel,
+            floorPlanPanel,
+            guestListPanel,
+            assignTablePanel,
+            gListPanel,
+            gEntryPanel
         };
 
         for (JPanel panel : panels) {
@@ -1283,6 +1297,6 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel lblTotalGuest;
     private javax.swing.JLabel lblTotalP;
     private javax.swing.JLabel occuNum;
-    private javax.swing.JLabel resNum;
+    private javax.swing.JLabel totalGuest;
     // End of variables declaration//GEN-END:variables
 }

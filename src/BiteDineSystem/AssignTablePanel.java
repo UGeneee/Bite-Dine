@@ -383,7 +383,13 @@ public class AssignTablePanel extends javax.swing.JPanel {
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         String guestName = (String) jComboBox1.getSelectedItem();
-        String tableId = (String) jComboBox2.getSelectedItem();
+        String selectedTable = (String) jComboBox2.getSelectedItem();
+
+        String tableId = null;
+
+        if (selectedTable != null && !selectedTable.equals("Select Available Table")) {
+            tableId = selectedTable.split(" \\| ")[0];
+        }
 
         if (guestName == null || tableId == null || guestName.equals("Select Guest") || tableId.equals("Select Available Table")) {
 
@@ -413,6 +419,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
 
                     if (dashboard != null) {
                         dashboard.updateGuestStatus(guest.getName(), "Seated", Colors.FP_GREEN);
+                        dashboard.refreshTableCounters();
                     }
 
                     String time = java.time.LocalTime.now().format(
@@ -433,7 +440,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
+        loadTableDropDown();
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void loadGuestDropDown() {
@@ -441,7 +448,9 @@ public class AssignTablePanel extends javax.swing.JPanel {
         jComboBox1.addItem("Select Guest");
 
         for (Guest guest : GuestData.getGuests()) {
-            if(guest.getDate().equals(java.time.LocalDate.now()) && !guest.getStatus().equals("Seated")) {
+            if (guest.getDate().equals(java.time.LocalDate.now())
+                    && !guest.getStatus().equals("Seated")
+                    && !guest.getStatus().equals("Finished Dining")) {
                 jComboBox1.addItem(guest.getName());
             }
         }
@@ -451,11 +460,35 @@ public class AssignTablePanel extends javax.swing.JPanel {
         jComboBox2.removeAllItems();
         jComboBox2.addItem("Select Available Table");
 
+        String selectedGuest = (String) jComboBox1.getSelectedItem();
+
+        if (selectedGuest == null || selectedGuest.equals("Select Guest")) {
+            return;
+        }
+
+        int partySize = 0;
+
+        for (Guest guest : GuestData.getGuests()) {
+            if (guest.getName().equals(selectedGuest)
+                    && guest.getDate().equals(java.time.LocalDate.now())) {
+                partySize = guest.getPartySize();
+                break;
+            }
+        }
+
         String[] availableTables = floorPlanFunction.getAvailableTables();
 
         for (String table : availableTables) {
-            jComboBox2.addItem(table);
+            int capacity = floorPlanFunction.getTableCapacity(table);
+
+            if (capacity >= partySize) {
+                jComboBox2.addItem(table + " | Size " + capacity);
+            }
         }
+    }
+
+    public void refreshTableDropDown() {
+        loadTableDropDown();
     }
 
     public void refreshGuestDropDown() {
