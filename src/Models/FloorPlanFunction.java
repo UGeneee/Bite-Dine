@@ -339,37 +339,6 @@ public class FloorPlanFunction {
     }
 
     // =====================================================
-    // STATUS COMBO BOX (under "Table Status")
-    // =====================================================
-    private void changeStatusFromCombo() {
-        if (updatingCombo || selected == null) {
-            return; // our own change, or no table selected
-        }
-
-        String newStatus = (String) cmbStatus.getSelectedItem();
-        if (newStatus == null || newStatus.equals(selected.status)) {
-            return;
-        }
-
-        selected.status = newStatus;
-        if (!OCCUPIED.equals(newStatus)) { // only Occupied tables keep a guest
-            selected.guestName = "";
-            selected.partySize = 0;
-        }
-
-        saveCurrentTables();
-        paintTable(selected);
-        showDetails();
-
-        Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities
-                .getWindowAncestor(parent);
-
-        if (dashboard != null) {
-            dashboard.refreshTableCounters();
-        }
-    }
-
-    // =====================================================
     // ADD TABLE
     // =====================================================
     private void addTable() {

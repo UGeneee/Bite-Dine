@@ -491,7 +491,8 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 break;
             }
         }
-
+        
+        // The two condition for checking table capacity for guests
         String[] availableTables = floorPlanFunction.getAvailableTables();
 
         for (String table : availableTables) {
