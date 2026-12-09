@@ -103,7 +103,7 @@ public class FileManager {
             return true;
 
         } catch (IOException e) {
-            System.out.println("Error saving guest: " + e.getMessage());
+            System.out.println("Error: saveGuest() in FileManager");
             return false;
         } finally {
             protectGuestsFile();
@@ -161,7 +161,7 @@ public class FileManager {
             return true;
 
         } catch (IOException e) {
-            System.out.println("Error updating guest: " + e.getMessage());
+            System.out.println("Error: updateGuestStatus() in FileManager");
             return false;
 
         } finally {
@@ -178,7 +178,7 @@ public class FileManager {
             try {
                 Files.setAttribute(GUEST_PATH, "dos:hidden", true);
             } catch (IOException e) {
-                System.out.println("Error hiding Guests.txt: " + e.getMessage());
+                System.out.println("Error: protectGuestsFile() in FileManager");
             }
         }
     }
@@ -223,7 +223,7 @@ public class FileManager {
             }
 
         } catch (IOException e) {
-            System.out.println("Error loading guests: " + e.getMessage());
+            System.out.println("Error: ArrayList guestList() in FileManager");
         }
 
         return loadedGuests;
@@ -247,7 +247,7 @@ public class FileManager {
             return true;
 
         } catch (IOException e) {
-            System.out.println("Error saving tables: " + e.getMessage());
+            System.out.println("Error: saveTables() in FileManager");
             return false;
 
         } finally {
@@ -269,7 +269,7 @@ public class FileManager {
                     StandardCharsets.UTF_8));
 
         } catch (IOException e) {
-            System.out.println("Error loading tables: " + e.getMessage());
+            System.out.println("Error: ArrayList loadTables() in FileManager");
         }
 
         return records;
@@ -285,7 +285,7 @@ public class FileManager {
             try {
                 Files.setAttribute(TABLE_PATH, "dos:hidden", true);
             } catch (IOException e) {
-                System.out.println("Error hiding Tables.txt: " + e.getMessage());
+                System.out.println("Error: protectTablesFile() in FileManager");
             }
         }
     }
