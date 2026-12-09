@@ -760,6 +760,7 @@ public class Dashboard extends javax.swing.JFrame {
 
     public void refreshAssignTableOnly() {
         assignTableView.refreshTableDropDown();
+        assignTableView.refreshCurrentAssignments();
     }
 
     public void addGuest(Guest guest) {

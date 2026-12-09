@@ -1,7 +1,8 @@
-T01,2,Available,,0
-T02,2,Available,,0
-T03,4,Available,,0
-T04,4,Available,,0
-T05,6,Available,,0
-T06,6,Available,,0
-T07,2,Available,,0
+T01,2,Available,,0,
+T02,2,Available,,0,
+T03,4,Available,,0,
+T04,4,Available,,0,
+T05,6,Available,,0,
+T06,6,Available,,0,
+T07,2,Available,,0,
+T08,12,Available,,0,

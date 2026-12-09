@@ -240,6 +240,17 @@ public class AddGuest extends javax.swing.JDialog {
                 throw new NumberFormatException();
             }
 
+            if (party > 12) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Party size must not exceed 12 guests.",
+                        "Invalid Party Size",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                partySizeField.requestFocus();
+                return;
+            }
+
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(
                     this,

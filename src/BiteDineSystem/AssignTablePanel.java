@@ -119,6 +119,23 @@ public class AssignTablePanel extends javax.swing.JPanel {
 
         loadGuestDropDown();
         loadTableDropDown();
+        loadCurrentAssignments();
+    }
+
+    private void loadCurrentAssignments() {
+        jPanel2.removeAll();
+
+        for (String[] assignment : floorPlanFunction.getCurrentAssignments()) {
+            addAssignmentRow(
+                    assignment[0], // Guest name
+                    Integer.parseInt(assignment[1]), // Party size
+                    assignment[2], // Table ID
+                    assignment[3] // Assignment time
+            );
+        }
+
+        jPanel2.revalidate();
+        jPanel2.repaint();
     }
 
     /**
@@ -422,8 +439,7 @@ public class AssignTablePanel extends javax.swing.JPanel {
                         dashboard.refreshTableCounters();
                     }
 
-                    String time = java.time.LocalTime.now().format(
-                            java.time.format.DateTimeFormatter.ofPattern("hh:mm:a"));
+                    String time = floorPlanFunction.getAssignmentTime(tableId);
 
                     addAssignmentRow(guest.getName(), guest.getPartySize(), tableId, time);
 
@@ -485,6 +501,10 @@ public class AssignTablePanel extends javax.swing.JPanel {
                 jComboBox2.addItem(table + " | Size " + capacity);
             }
         }
+    }
+
+    public void refreshCurrentAssignments() {
+        loadCurrentAssignments();
     }
 
     public void refreshTableDropDown() {

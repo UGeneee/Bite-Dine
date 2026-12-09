@@ -52,6 +52,7 @@ public class FloorPlanFunction {
         String status; // AVAILABLE, OCCUPIED or CLEANING
         String guestName = "";
         int partySize = 0;
+        String timeAssigned = "";
         final JButton button;
 
         TableData(String id, int capacity, String status, JButton button) {
@@ -104,7 +105,6 @@ public class FloorPlanFunction {
 
         // The status combo box: the user can pick any of the three statuses
         cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { AVAILABLE, OCCUPIED, CLEANING }));
-        cmbStatus.addActionListener(e -> changeStatusFromCombo());
 
         // 2 columns, as many rows as needed (so new tables fit)
         pnlTables.setLayout(new GridLayout(0, 2, 10, 10));
@@ -219,11 +219,9 @@ public class FloorPlanFunction {
         lblStatus.setBackground(color);
         lblStatus.setVisible(true);
 
-        updatingCombo = true; // we are changing it, not the user
         cmbStatus.setSelectedItem(status);
-        updatingCombo = false;
         cmbStatus.setForeground(color);
-        cmbStatus.setEnabled(true);
+        cmbStatus.setEnabled(false);
 
         // The guest is only shown while the table is occupied
         if (OCCUPIED.equals(status)) {
@@ -255,10 +253,8 @@ public class FloorPlanFunction {
         lblTableName.setText("No table selected");
         lblCapacity.setText(" ");
         lblStatus.setVisible(false);
-        updatingCombo = true;
-        cmbStatus.setSelectedIndex(-1); // blank
-        updatingCombo = false;
-        cmbStatus.setEnabled(false); // nothing to change yet
+        cmbStatus.setSelectedIndex(-1);
+        cmbStatus.setEnabled(false);
         lblGuestName.setText("");
         lblPartySize.setText("");
         btnAction.setVisible(false);
@@ -318,6 +314,7 @@ public class FloorPlanFunction {
             selected.status = CLEANING;
             selected.guestName = "";
             selected.partySize = 0;
+            selected.timeAssigned = "";
 
         } else if (CLEANING.equals(selected.status)) {
 
@@ -407,6 +404,12 @@ public class FloorPlanFunction {
                     "Duplicate", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        
+        if (cap > 12) {
+            JOptionPane.showMessageDialog(parent, "Table capacity cannot exceed 12 seats.",
+                    "Invalid Capacity", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
         // New tables start as Available (green)
         JButton b = new JButton(id);
@@ -489,11 +492,16 @@ public class FloorPlanFunction {
         if (t == null || !AVAILABLE.equals(t.status)) {
             return false;
         }
+
         t.status = OCCUPIED;
         t.guestName = guestName;
         t.partySize = partySize;
+        t.timeAssigned = java.time.LocalTime.now()
+                .format(java.time.format.DateTimeFormatter.ofPattern("hh:mm a"));
+
         saveCurrentTables();
         paintTable(t);
+
         if (t == selected) {
             showDetails();
         }
@@ -521,7 +529,8 @@ public class FloorPlanFunction {
                             + t.capacity + ","
                             + t.status + ","
                             + t.guestName + ","
-                            + t.partySize);
+                            + t.partySize + ","
+                            + t.timeAssigned);
         }
 
         if (!FileManager.saveTables(records)) {
@@ -544,8 +553,7 @@ public class FloorPlanFunction {
 
         for (String record : records) {
             String[] data = record.split(",", -1);
-
-            if (data.length != 5) {
+            if (data.length != 5 && data.length != 6) {
                 continue;
             }
 
@@ -579,6 +587,7 @@ public class FloorPlanFunction {
 
                 table.guestName = guestName;
                 table.partySize = partySize;
+                table.timeAssigned = data.length == 6 ? data[5] : "";
                 paintTable(table);
 
             } catch (NumberFormatException e) {
@@ -610,5 +619,33 @@ public class FloorPlanFunction {
         }
 
         return available.toArray(new String[0]);
+    }
+
+    public String getAssignmentTime(String tableId) {
+        TableData table = tables.get(tableId);
+
+        if (table == null) {
+            return "";
+        }
+
+        return table.timeAssigned;
+    }
+
+    public java.util.ArrayList<String[]> getCurrentAssignments() {
+        java.util.ArrayList<String[]> assignments = new java.util.ArrayList<>();
+
+        for (TableData table : tables.values()) {
+            if (OCCUPIED.equals(table.status) && !table.guestName.isEmpty()) {
+
+                assignments.add(new String[] {
+                        table.guestName,
+                        String.valueOf(table.partySize),
+                        table.id,
+                        table.timeAssigned
+                });
+            }
+        }
+
+        return assignments;
     }
 }
