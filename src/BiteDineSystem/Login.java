@@ -12,6 +12,8 @@ import java.awt.event.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -39,6 +41,7 @@ public class Login extends javax.swing.JFrame {
         textFields();
         buttonUI();
         FileManager.protectAccountsFile();
+        FileManager.protectGuestsFile();
     }
 
     /**
@@ -255,14 +258,53 @@ public class Login extends javax.swing.JFrame {
 
                 reader.close();
 
-                if (accountFound && isAdmin) {
-                    AccountCreation accC = new AccountCreation();
-                    accC.setVisible(true);
-                    this.dispose();
-                } else if (accountFound) {
-                    Dashboard dashboard = new Dashboard();
-                    dashboard.setVisible(true);
-                    this.dispose();
+                if (accountFound) {
+
+                    LocalDateTime currentDateTime = LocalDateTime.now();
+
+                    DateTimeFormatter formatter
+                            = DateTimeFormatter.ofPattern("MMMM dd, yyyy - hh:mm:ss a");
+
+                    String formattedDateTime = currentDateTime.format(formatter);
+
+                    int confirm = JOptionPane.showConfirmDialog(
+                            this,
+                            "Current Computer Date and Time:\n\n"
+                            + formattedDateTime
+                            + "\n\nIs this date and time correct?",
+                            "Time Verification",
+                            JOptionPane.YES_NO_OPTION,
+                            JOptionPane.QUESTION_MESSAGE
+                    );
+
+                    if (confirm != JOptionPane.YES_OPTION) {
+
+                        JOptionPane.showMessageDialog(this,
+                                """
+                                Please correct your computer's date and time.
+                                1. Open Windows Settings.
+                                2. Select Time & Language.
+                                3. Open Date & Time.
+                                4. Enable Set time automatically.
+                                5. Try logging in again.
+                                """,
+                                "Time Verification Failed",
+                                JOptionPane.WARNING_MESSAGE
+                        );
+
+                        return;
+                    }
+
+                    if (isAdmin) {
+                        AccountCreation accC = new AccountCreation();
+                        accC.setVisible(true);
+                        this.dispose();
+                    } else {
+                        Dashboard dashboard = new Dashboard();
+                        dashboard.setVisible(true);
+                        this.dispose();
+                    }
+
                 } else {
                     JOptionPane.showMessageDialog(this, "Invalid username or password.");
                     loginPass.setText("");

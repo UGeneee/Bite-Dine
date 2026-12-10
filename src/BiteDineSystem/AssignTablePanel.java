@@ -1,6 +1,9 @@
 package BiteDineSystem;
 
+import javax.swing.JOptionPane;
+
 import Models.Colors;
+import Models.FileManager;
 import Models.Guest;
 import Models.GuestData;
 import Models.FloorPlanFunction;
@@ -9,115 +12,131 @@ import Models.FloorPlanFunction;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-
 /**
  *
  */
 public class AssignTablePanel extends javax.swing.JPanel {
-    
-private static final int COL_NAME_WIDTH = 280;
-private static final int COL_PARTY_WIDTH = 120;
-private static final int COL_TABLE_WIDTH = 130;
-private static final int COL_TIME_WIDTH = 160;
+
+    private static final int COL_NAME_WIDTH = 280;
+    private static final int COL_PARTY_WIDTH = 120;
+    private static final int COL_TABLE_WIDTH = 130;
+    private static final int COL_TIME_WIDTH = 160;
 
     /**
      * Creates new form AssignTablePanel
      */
     private FloorPlanFunction floorPlanFunction;
 
-public AssignTablePanel(FloorPlanFunction floorPlanFunction) {
-    initComponents();
-    
-    this.floorPlanFunction = floorPlanFunction;
-    
-    jPanel1.removeAll();
-    jPanel1.setLayout(new java.awt.BorderLayout(0, 5));
-    
-    
-    javax.swing.JPanel headerPanel = new javax.swing.JPanel();
-    headerPanel.setLayout(new javax.swing.BoxLayout(headerPanel, javax.swing.BoxLayout.Y_AXIS));
-    headerPanel.setBackground(Colors.FP_CREAM);
-    
-    jLabel1.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-    headerPanel.add(jLabel1);
-    headerPanel.add(javax.swing.Box.createVerticalStrut(12));
+    public AssignTablePanel(FloorPlanFunction floorPlanFunction) {
+        initComponents();
 
-    javax.swing.JPanel columns = new javax.swing.JPanel();
-    columns.setLayout(new javax.swing.BoxLayout(columns, javax.swing.BoxLayout.X_AXIS));
-    columns.setBackground(Colors.FP_CREAM);
-    columns.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 6, 4, 6));
+        this.floorPlanFunction = floorPlanFunction;
 
-    setColumnWidth(jLabel2, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
-    setColumnWidth(jLabel7, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
-    setColumnWidth(jLabel8, COL_TABLE_WIDTH, javax.swing.SwingConstants.CENTER);
-    setColumnWidth(jLabel9, COL_TIME_WIDTH, javax.swing.SwingConstants.RIGHT);
+        jPanel1.removeAll();
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 5));
 
-    columns.add(jLabel2);
-    columns.add(jLabel7);
-    columns.add(jLabel8);
-    columns.add(jLabel9);
+        javax.swing.JPanel headerPanel = new javax.swing.JPanel();
+        headerPanel.setLayout(new javax.swing.BoxLayout(headerPanel, javax.swing.BoxLayout.Y_AXIS));
+        headerPanel.setBackground(Colors.FP_CREAM);
 
-    columns.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-    columns.setMaximumSize(new java.awt.Dimension(
-            Integer.MAX_VALUE, columns.getPreferredSize().height));
+        jLabel1.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        headerPanel.add(jLabel1);
+        headerPanel.add(javax.swing.Box.createVerticalStrut(12));
 
-    headerPanel.add(columns);
-    headerPanel.add(jSeparator1);
-    
-    jPanel2.removeAll();
-    jPanel2.setLayout(new javax.swing.BoxLayout(
-            jPanel2, javax.swing.BoxLayout.Y_AXIS));
-    jPanel2.setBackground(Colors.FP_CREAM);
-    
-    javax.swing.JScrollPane scrollPane =
-            new javax.swing.JScrollPane(jPanel2);
+        javax.swing.JPanel columns = new javax.swing.JPanel();
+        columns.setLayout(new javax.swing.BoxLayout(columns, javax.swing.BoxLayout.X_AXIS));
+        columns.setBackground(Colors.FP_CREAM);
+        columns.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 6, 4, 6));
 
-    scrollPane.setBorder(null);
-scrollPane.setVerticalScrollBarPolicy(
-        javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-scrollPane.setHorizontalScrollBarPolicy(
-        javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        setColumnWidth(jLabel2, COL_NAME_WIDTH, javax.swing.SwingConstants.LEFT);
+        setColumnWidth(jLabel7, COL_PARTY_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(jLabel8, COL_TABLE_WIDTH, javax.swing.SwingConstants.CENTER);
+        setColumnWidth(jLabel9, COL_TIME_WIDTH, javax.swing.SwingConstants.RIGHT);
 
-scrollPane.getVerticalScrollBar().setPreferredSize(
-        new java.awt.Dimension(6, 0));
+        columns.add(jLabel2);
+        columns.add(jLabel7);
+        columns.add(jLabel8);
+        columns.add(jLabel9);
 
-scrollPane.getVerticalScrollBar().setUI(
-        new javax.swing.plaf.basic.BasicScrollBarUI() {
+        columns.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        columns.setMaximumSize(new java.awt.Dimension(
+                Integer.MAX_VALUE, columns.getPreferredSize().height));
 
-    @Override
-    protected void configureScrollBarColors() {
-        thumbColor = new java.awt.Color(66, 48, 33);
-        trackColor = new java.awt.Color(240, 237, 231);
+        headerPanel.add(columns);
+        headerPanel.add(jSeparator1);
+
+        jPanel2.removeAll();
+        jPanel2.setLayout(new javax.swing.BoxLayout(
+                jPanel2, javax.swing.BoxLayout.Y_AXIS));
+        jPanel2.setBackground(Colors.FP_CREAM);
+
+        javax.swing.JScrollPane scrollPane
+                = new javax.swing.JScrollPane(jPanel2);
+
+        scrollPane.setBorder(null);
+        scrollPane.setVerticalScrollBarPolicy(
+                javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(
+                javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+        scrollPane.getVerticalScrollBar().setPreferredSize(
+                new java.awt.Dimension(6, 0));
+
+        scrollPane.getVerticalScrollBar().setUI(
+                new javax.swing.plaf.basic.BasicScrollBarUI() {
+
+            @Override
+            protected void configureScrollBarColors() {
+                thumbColor = new java.awt.Color(66, 48, 33);
+                trackColor = new java.awt.Color(240, 237, 231);
+            }
+
+            @Override
+            protected javax.swing.JButton createDecreaseButton(int orientation) {
+                return createZeroButton();
+            }
+
+            @Override
+            protected javax.swing.JButton createIncreaseButton(int orientation) {
+                return createZeroButton();
+            }
+
+            private javax.swing.JButton createZeroButton() {
+                javax.swing.JButton button = new javax.swing.JButton();
+                button.setPreferredSize(new java.awt.Dimension(0, 0));
+                button.setMinimumSize(new java.awt.Dimension(0, 0));
+                button.setMaximumSize(new java.awt.Dimension(0, 0));
+                return button;
+            }
+        });
+        scrollPane.getViewport().setBackground(Colors.FP_CREAM);
+
+        jPanel1.add(headerPanel, java.awt.BorderLayout.NORTH);
+        jPanel1.add(scrollPane, java.awt.BorderLayout.CENTER);
+
+        setBackground(Colors.FP_CREAM);
+        assignTablePanel.setBackground(Colors.FP_CREAM);
+
+        loadGuestDropDown();
+        loadTableDropDown();
+        loadCurrentAssignments();
     }
 
-    @Override
-    protected javax.swing.JButton createDecreaseButton(int orientation) {
-        return createZeroButton();
+    private void loadCurrentAssignments() {
+        jPanel2.removeAll();
+
+        for (String[] assignment : floorPlanFunction.getCurrentAssignments()) {
+            addAssignmentRow(
+                    assignment[0], // Guest name
+                    Integer.parseInt(assignment[1]), // Party size
+                    assignment[2], // Table ID
+                    assignment[3] // Assignment time
+            );
+        }
+
+        jPanel2.revalidate();
+        jPanel2.repaint();
     }
-
-    @Override
-    protected javax.swing.JButton createIncreaseButton(int orientation) {
-        return createZeroButton();
-    }
-
-    private javax.swing.JButton createZeroButton() {
-        javax.swing.JButton button = new javax.swing.JButton();
-        button.setPreferredSize(new java.awt.Dimension(0, 0));
-        button.setMinimumSize(new java.awt.Dimension(0, 0));
-        button.setMaximumSize(new java.awt.Dimension(0, 0));
-        return button;
-    }
-});
-    scrollPane.getViewport().setBackground(Colors.FP_CREAM);
-
-    jPanel1.add(headerPanel, java.awt.BorderLayout.NORTH);
-    jPanel1.add(scrollPane, java.awt.BorderLayout.CENTER);
-
-    setBackground(Colors.FP_CREAM);
-    assignTablePanel.setBackground(Colors.FP_CREAM);
-
-    loadGuestDropDown();
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -205,12 +224,12 @@ scrollPane.getVerticalScrollBar().setUI(
                 .addContainerGap()
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
@@ -309,7 +328,7 @@ scrollPane.getVerticalScrollBar().setUI(
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 203, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 208, Short.MAX_VALUE)
                         .addComponent(jLabel7)
                         .addGap(134, 134, 134)
                         .addComponent(jLabel8)
@@ -381,72 +400,124 @@ scrollPane.getVerticalScrollBar().setUI(
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         String guestName = (String) jComboBox1.getSelectedItem();
-        String tableId = (String) jComboBox2.getSelectedItem();
-        
+        String selectedTable = (String) jComboBox2.getSelectedItem();
+
+        String tableId = null;
+
+        if (selectedTable != null && !selectedTable.equals("Select Available Table")) {
+            tableId = selectedTable.split(" \\| ")[0];
+        }
+
         if (guestName == null || tableId == null || guestName.equals("Select Guest") || tableId.equals("Select Available Table")) {
-        
-            javax.swing.JOptionPane.showMessageDialog(this, "Please select a guest and table." );
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a guest and table.");
             return;
         }
-        
+
         for (Guest guest : GuestData.getGuests()) {
             if (guest.getName().equals(guestName)) {
-            
+
                 boolean assigned = floorPlanFunction.assignGuest(tableId, guestName, guest.getPartySize());
-                
+
                 if (assigned) {
-                    guest.setStatus("Seated");
-                    
-                    String time = java.time.LocalTime.now().format(
-                        java.time.format.DateTimeFormatter.ofPattern("hh:mm:a"));
-                        
-                        addAssignmentRow(guest.getName(), guest.getPartySize(), tableId, time);
-                    
+                    if (!FileManager.updateGuestStatus(guest, "Seated")) {
+
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Unable to update guest status in the file.",
+                                "Update Failed",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+
+                        return;
+                    }
+
+                    Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+                    if (dashboard != null) {
+                        dashboard.updateGuestStatus(guest.getName(), "Seated", Colors.FP_GREEN);
+                        dashboard.refreshTableCounters();
+                    }
+
+                    String time = floorPlanFunction.getAssignmentTime(tableId);
+
+                    addAssignmentRow(guest.getName(), guest.getPartySize(), tableId, time);
+
                     javax.swing.JOptionPane.showMessageDialog(this, "Table assigned successfully!");
-                    
+
                     refreshGuestDropDown();
                 } else {
                     javax.swing.JOptionPane.showMessageDialog(this, "Table is no longer available");
                 }
-                
+
                 break;
             }
         }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
+        loadTableDropDown();
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void loadGuestDropDown() {
         jComboBox1.removeAllItems();
         jComboBox1.addItem("Select Guest");
-        
+
         for (Guest guest : GuestData.getGuests()) {
-            if (!guest.getStatus().equals("Seated")) {
-            jComboBox1.addItem(guest.getName());
+            if (guest.getDate().equals(java.time.LocalDate.now())
+                    && !guest.getStatus().equals("Seated")
+                    && !guest.getStatus().equals("Finished Dining")) {
+                jComboBox1.addItem(guest.getName());
             }
         }
-        }
-    
+    }
+
     private void loadTableDropDown() {
         jComboBox2.removeAllItems();
         jComboBox2.addItem("Select Available Table");
+
+        String selectedGuest = (String) jComboBox1.getSelectedItem();
+
+        if (selectedGuest == null || selectedGuest.equals("Select Guest")) {
+            return;
+        }
+
+        int partySize = 0;
+
+        for (Guest guest : GuestData.getGuests()) {
+            if (guest.getName().equals(selectedGuest)
+                    && guest.getDate().equals(java.time.LocalDate.now())) {
+                partySize = guest.getPartySize();
+                break;
+            }
+        }
         
+        // The two condition for checking table capacity for guests
         String[] availableTables = floorPlanFunction.getAvailableTables();
-        
-        for (String table : availableTables ) {
-            jComboBox2.addItem(table);
+
+        for (String table : availableTables) {
+            int capacity = floorPlanFunction.getTableCapacity(table);
+
+            if (capacity >= partySize) {
+                jComboBox2.addItem(table + " | Size " + capacity);
+            }
         }
     }
-    
+
+    public void refreshCurrentAssignments() {
+        loadCurrentAssignments();
+    }
+
+    public void refreshTableDropDown() {
+        loadTableDropDown();
+    }
+
     public void refreshGuestDropDown() {
         loadGuestDropDown();
         loadTableDropDown();
     }
-    
-    
-private void setColumnWidth(javax.swing.JLabel label, int width, int horizontalAlignment) {
+
+    private void setColumnWidth(javax.swing.JLabel label, int width, int horizontalAlignment) {
         label.setHorizontalAlignment(horizontalAlignment);
         java.awt.Dimension size = new java.awt.Dimension(width, 28);
         label.setPreferredSize(size);
@@ -492,8 +563,6 @@ private void setColumnWidth(javax.swing.JLabel label, int width, int horizontalA
         jPanel2.revalidate();
         jPanel2.repaint();
     }
-
-
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -5,37 +5,41 @@ import java.time.LocalDate;
 
 public class GuestData {
 
-    // stores all guest records
+    // Stores guest records loaded from the file
     private static final ArrayList<Guest> guests = new ArrayList<>();
 
-    // stores today's date and total guest entries
-    private static LocalDate currentDate = LocalDate.now();
-    private static int totalGuestsToday = 0;
+    // Load existing records when GuestData is first accessed
+    static {
+        guests.addAll(FileManager.loadGuests());
+    }
 
-    // checks if the date has changed
-    private static void checkDate() {
-        if (!currentDate.equals(LocalDate.now())) {
-            currentDate = LocalDate.now();
-            totalGuestsToday = 0;
+    // Add a guest and save it to the file
+    public static boolean addGuest(Guest guest) {
+
+        if (FileManager.saveGuest(guest)) {
+            guests.add(guest);
+            return true;
         }
+
+        return false;
     }
 
-    // add a guest
-    public static void addGuest(Guest guest) {
-        checkDate();
-
-        guests.add(guest);
-        totalGuestsToday++;
-    }
-
-    // get all guest records
+    // Get all guest records
     public static ArrayList<Guest> getGuests() {
         return guests;
     }
 
-    // get total guests added today
+    // Get total guest entries for today
     public static int getTotalGuestsToday() {
-        checkDate();
-        return totalGuestsToday;
+
+        int total = 0;
+
+        for (Guest guest : guests) {
+            if (guest.getDate().equals(LocalDate.now())) {
+                total++;
+            }
+        }
+
+        return total;
     }
 }
