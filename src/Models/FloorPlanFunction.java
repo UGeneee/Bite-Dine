@@ -10,6 +10,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.DefaultComboBoxModel;
@@ -18,11 +19,6 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
-import Models.Guest;
-import Models.GuestData;
-import Models.FileManager;
-import java.time.LocalDate;
 
 /**
  * Logic of the Floor Plan screen. The screen gives its components to this
@@ -37,6 +33,7 @@ public class FloorPlanFunction {
     public static final String AVAILABLE = "Available";
     public static final String OCCUPIED = "Occupied";
     public static final String CLEANING = "Cleaning";
+    public static final String UNAVAILABLE = "Unavailable";
 
     // ---------- Colors ----------
     private static final Color GREEN = new Color(79, 143, 63); // Available
@@ -76,7 +73,6 @@ public class FloorPlanFunction {
     private boolean updatingCombo = false; // stops the combo from reacting to our own changes
     private final JButton btnAction; // "Finished Dining" / "Mark as Available"
     private final JComboBox<String> cmbRemove;
-    private final JTextField txtNumber, txtCapacity;
 
     // =====================================================
     // CONSTRUCTOR
@@ -85,7 +81,6 @@ public class FloorPlanFunction {
             JLabel lblTableName, JLabel lblCapacity, JLabel lblStatus,
             JLabel lblGuestName, JLabel lblPartySize, JComboBox<String> cmbStatus,
             JButton btnAction, JComboBox<String> cmbRemove,
-            JTextField txtNumber, JTextField txtCapacity,
             JButton btnAdd, JButton btnRemove) {
 
         this.parent = parent;
@@ -98,13 +93,45 @@ public class FloorPlanFunction {
         this.cmbStatus = cmbStatus;
         this.btnAction = btnAction;
         this.cmbRemove = cmbRemove;
-        this.txtNumber = txtNumber;
-        this.txtCapacity = txtCapacity;
 
         lblStatus.setOpaque(true); // so the green / red / brown badge shows
 
         // The status combo box: the user can pick any of the three statuses
-        cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { AVAILABLE, OCCUPIED, CLEANING }));
+        cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { AVAILABLE, OCCUPIED, CLEANING, UNAVAILABLE }));
+
+        cmbStatus.addActionListener(e -> {
+
+            if (updatingCombo || selected == null) {
+                return;
+            }
+
+            String newStatus = (String) cmbStatus.getSelectedItem();
+
+            if (newStatus == null || newStatus.equals(selected.status)) {
+                return;
+            }
+
+            selected.status = newStatus;
+
+            // Clear guest information if the table is no longer occupied.
+            if (!OCCUPIED.equals(newStatus)) {
+                selected.guestName = "";
+                selected.partySize = 0;
+                selected.timeAssigned = "";
+            }
+
+            saveCurrentTables();
+            paintTable(selected);
+            showDetails();
+
+            Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities
+                    .getWindowAncestor(parent);
+
+            if (dashboard != null) {
+                dashboard.refreshAssignTableOnly();
+                dashboard.refreshTableCounters();
+            }
+        });
 
         // 2 columns, as many rows as needed (so new tables fit)
         pnlTables.setLayout(new GridLayout(0, 2, 10, 10));
@@ -127,7 +154,6 @@ public class FloorPlanFunction {
         clearDetails();
 
         btnAction.addActionListener(e -> doAction());
-        btnAdd.addActionListener(e -> addTable());
         btnRemove.addActionListener(e -> removeTable());
     }
 
@@ -160,6 +186,9 @@ public class FloorPlanFunction {
         if (CLEANING.equals(status)) {
             return BROWN;
         }
+        if (UNAVAILABLE.equals(status)) {
+            return Colors.FP_GRAY;
+        }
         return GREEN;
     }
 
@@ -170,6 +199,9 @@ public class FloorPlanFunction {
         }
         if (c.equals(BROWN)) {
             return CLEANING;
+        }
+        if (c.equals(Colors.FP_GRAY)) {
+            return UNAVAILABLE;
         }
         return AVAILABLE;
     }
@@ -221,7 +253,7 @@ public class FloorPlanFunction {
 
         cmbStatus.setSelectedItem(status);
         cmbStatus.setForeground(color);
-        cmbStatus.setEnabled(false);
+        cmbStatus.setEnabled(true);
 
         // The guest is only shown while the table is occupied
         if (OCCUPIED.equals(status)) {
@@ -341,48 +373,57 @@ public class FloorPlanFunction {
     // =====================================================
     // ADD TABLE
     // =====================================================
-    private void addTable() {
-        String numText = txtNumber.getText().trim();
-        String capText = txtCapacity.getText().trim();
+    public boolean addTable(String numText, String capText) {
+
+        numText = numText.trim();
+        capText = capText.trim();
 
         if (numText.isEmpty() || capText.isEmpty()) {
-            JOptionPane.showMessageDialog(parent, "Please fill in both fields.",
+            JOptionPane.showMessageDialog(parent,
+                    "Please fill in both fields.",
                     "Missing info", JOptionPane.WARNING_MESSAGE);
-            return;
+            return false;
         }
 
         int num, cap;
+
         try {
             num = Integer.parseInt(numText);
             cap = Integer.parseInt(capText);
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(parent, "Table number and capacity must be numbers.",
+            JOptionPane.showMessageDialog(parent,
+                    "Table number and capacity must be numbers.",
                     "Invalid input", JOptionPane.ERROR_MESSAGE);
-            return;
+            return false;
         }
 
         if (num <= 0 || cap <= 0) {
-            JOptionPane.showMessageDialog(parent, "Numbers must be greater than 0.",
-                    "Invalid input", JOptionPane.ERROR_MESSAGE);
-            return;
+            JOptionPane.showMessageDialog(parent,
+                    "Numbers must be greater than 0.",
+                    "Invalid input", JOptionPane.WARNING_MESSAGE);
+            return false;
         }
 
-        String id = String.format("T%02d", num); // 3 -> "T03"
+        String id = String.format("T%02d", num);
+
         if (tables.containsKey(id)) {
-            JOptionPane.showMessageDialog(parent, "Table " + id + " already exists.",
+            JOptionPane.showMessageDialog(parent,
+                    "Table " + id + " already exists.",
                     "Duplicate", JOptionPane.ERROR_MESSAGE);
-            return;
+            return false;
         }
-        
+
         if (cap > 12) {
-            JOptionPane.showMessageDialog(parent, "Table capacity cannot exceed 12 seats.",
+            JOptionPane.showMessageDialog(parent,
+                    "Table capacity cannot exceed 12 seats.",
                     "Invalid Capacity", JOptionPane.WARNING_MESSAGE);
-            return;
+            return false;
         }
 
         // New tables start as Available (green)
         JButton b = new JButton(id);
         TableData t = new TableData(id, cap, AVAILABLE, b);
+
         tables.put(id, t);
         setupTableButton(t);
 
@@ -393,15 +434,16 @@ public class FloorPlanFunction {
         pnlTables.repaint();
 
         refreshRemoveList();
-        txtNumber.setText("");
-        txtCapacity.setText("");
 
-        Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities.getWindowAncestor(parent);
+        Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities
+                .getWindowAncestor(parent);
 
         if (dashboard != null) {
             dashboard.refreshAssignTableOnly();
             dashboard.refreshTableCounters();
         }
+
+        return true;
     }
 
     // =====================================================
@@ -412,7 +454,20 @@ public class FloorPlanFunction {
         if (id == null) {
             return;
         }
+        TableData t = tables.get(id);
+        if (t == null) {
+            return;
+        }
 
+        // Prevent removal of occupied or cleaning tables
+        if (OCCUPIED.equals(t.status) || CLEANING.equals(t.status)) {
+            JOptionPane.showMessageDialog(parent,
+                    "Cannot remove table " + id + " because it is currently "
+                            + t.status + ".",
+                    "Cannot Remove Table",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         int choice = JOptionPane.showConfirmDialog(parent,
                 "Remove table " + id + " permanently?", "Confirm",
                 JOptionPane.YES_NO_OPTION);
@@ -420,22 +475,19 @@ public class FloorPlanFunction {
             return;
         }
 
-        TableData t = tables.remove(id);
-        if (t != null) {
-            pnlTables.remove(t.button);
-            if (t == selected) {
-                clearDetails();
-            }
+        tables.remove(id);
+        pnlTables.remove(t.button);
+
+        if (t == selected) {
+            clearDetails();
         }
 
         saveCurrentTables();
-
         pnlTables.revalidate();
         pnlTables.repaint();
         refreshRemoveList();
 
         Dashboard dashboard = (Dashboard) javax.swing.SwingUtilities.getWindowAncestor(parent);
-
         if (dashboard != null) {
             dashboard.refreshAssignTableOnly();
             dashboard.refreshTableCounters();
@@ -536,7 +588,8 @@ public class FloorPlanFunction {
                 if (capacity <= 0
                         || (!AVAILABLE.equals(status)
                                 && !OCCUPIED.equals(status)
-                                && !CLEANING.equals(status))) {
+                                && !CLEANING.equals(status)
+                                && !UNAVAILABLE.equals(status))) {
                     continue;
                 }
 
@@ -580,13 +633,11 @@ public class FloorPlanFunction {
 
     public String[] getAvailableTables() {
         java.util.ArrayList<String> available = new java.util.ArrayList<>();
-
         for (TableData t : tables.values()) {
-            if (t.status.equals(AVAILABLE)) {
+            if (AVAILABLE.equals(t.status)) {
                 available.add(t.id);
             }
         }
-
         return available.toArray(new String[0]);
     }
 
