@@ -1,6 +1,8 @@
 package BiteDineSystem;
 
+import Models.Colors;
 import Models.FloorPlanFunction;
+import javax.swing.ImageIcon;
 
 /**
  *
@@ -9,12 +11,17 @@ import Models.FloorPlanFunction;
 public class AddTable extends javax.swing.JDialog {
 
     private FloorPlanFunction floorPlanFunction;
+
     /**
      * Creates new form AddTable
      */
     public AddTable(java.awt.Frame parent, boolean modal, FloorPlanFunction floorPlanFunction) {
         super(parent, modal);
         initComponents();
+        setTitle("Bite & Dine - Add Table");
+        setIconImage(new ImageIcon(
+                getClass().getResource("/bite/dine/Resources/logo_icon.png")).getImage());
+        getContentPane().setBackground(Colors.FP_CREAM);
 
         this.floorPlanFunction = floorPlanFunction;
 
@@ -32,84 +39,84 @@ public class AddTable extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        addHero = new javax.swing.JLabel();
         lblTableNum = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         lblCapacity = new javax.swing.JLabel();
-        asd = new javax.swing.JTextField();
+        txtNumber = new javax.swing.JTextField();
         txtCapacity = new javax.swing.JTextField();
+        addHero = new javax.swing.JLabel();
+        btnAdd = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(107, 79, 58));
-
-        addHero.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        addHero.setForeground(new java.awt.Color(255, 255, 255));
-        addHero.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        addHero.setText("Add Table");
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(addHero, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(addHero, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
-        );
-
-        lblTableNum.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblTableNum.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         lblTableNum.setText("Table Number");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(211, 70, 56));
         jLabel2.setText("*");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(211, 70, 56));
         jLabel3.setText("*");
 
-        lblCapacity.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblCapacity.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         lblCapacity.setText("Capacity");
 
-        asd.setText("jTextField1");
+        txtNumber.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
 
-        txtCapacity.setText("jTextField1");
+        txtCapacity.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+
+        addHero.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        addHero.setForeground(new java.awt.Color(0, 0, 0));
+        addHero.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        addHero.setText("Add Table");
+
+        btnAdd.setBackground(new java.awt.Color(107, 79, 58));
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setText("Add Table");
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(asd)
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblTableNum)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel2)))
-                .addGap(58, 58, 58)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
                         .addComponent(lblCapacity)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel3)
-                        .addGap(0, 61, Short.MAX_VALUE))
-                    .addComponent(txtCapacity))
-                .addContainerGap())
+                        .addGap(67, 67, 67))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(txtNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnAdd, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
+                            .addComponent(txtCapacity))
+                        .addGap(24, 24, 24))))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(addHero, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addContainerGap()
+                .addComponent(addHero, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
+                .addGap(22, 22, 22)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTableNum)
                     .addComponent(jLabel2)
@@ -117,23 +124,32 @@ public class AddTable extends javax.swing.JDialog {
                     .addComponent(jLabel3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(asd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCapacity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(129, Short.MAX_VALUE))
+                .addGap(59, 59, 59)
+                .addComponent(btnAdd)
+                .addGap(38, 38, 38))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        java.awt.Frame frame = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+        AddTable addT = new AddTable(frame, true, floorPlanFunction);
+        addT.setVisible(true);
+    }//GEN-LAST:event_btnAddActionPerformed
     // main method removed.
-    
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel addHero;
-    private javax.swing.JTextField asd;
+    private javax.swing.JButton btnAdd;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblCapacity;
     private javax.swing.JLabel lblTableNum;
     private javax.swing.JTextField txtCapacity;
+    private javax.swing.JTextField txtNumber;
     // End of variables declaration//GEN-END:variables
 }
