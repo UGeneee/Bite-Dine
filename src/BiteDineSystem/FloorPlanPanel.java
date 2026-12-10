@@ -19,7 +19,7 @@ public class FloorPlanPanel extends javax.swing.JPanel {
      */
     public FloorPlanPanel() {
         initComponents();
-        floorPlanFunction = new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, txtNumber, txtCapacity, btnAdd, btnRemove);
+        floorPlanFunction = new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, btnAdd, btnRemove);
         //new FloorPlanFunction(this, pnlTables, lblTableName, lblCapacity, lblStatus, lblGuestName, lblPartySize, cmbStatus, btnAction, cmbRemove, txtNumber, txtCapacity, btnAdd, btnRemove);
     
     }
@@ -44,13 +44,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         btnT04 = new javax.swing.JButton();
         btnT05 = new javax.swing.JButton();
         btnT06 = new javax.swing.JButton();
-        pnlAdd = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        txtNumber = new javax.swing.JTextField();
-        txtCapacity = new javax.swing.JTextField();
-        btnAdd = new javax.swing.JButton();
         pnlDetails = new javax.swing.JPanel();
         lblTableName = new javax.swing.JLabel();
         lblPartySize = new javax.swing.JLabel();
@@ -69,6 +62,7 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        btnAdd = new javax.swing.JButton();
 
         pnlMain.setBackground(new java.awt.Color(240, 237, 231));
 
@@ -110,40 +104,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         btnT06.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnT06.setText("T06");
         pnlTables.add(btnT06);
-
-        pnlAdd.setBackground(new java.awt.Color(240, 237, 231));
-        pnlAdd.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
-        pnlAdd.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel6.setBackground(new java.awt.Color(107, 79, 58));
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("  Add Table");
-        jLabel6.setOpaque(true);
-        pnlAdd.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 340, 40));
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(66, 48, 33));
-        jLabel7.setText("Capacity *");
-        pnlAdd.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 60, -1, -1));
-
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(66, 48, 33));
-        jLabel8.setText("Table Number *");
-        pnlAdd.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, -1));
-
-        txtNumber.addActionListener(this::txtNumberActionPerformed);
-        pnlAdd.add(txtNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, 110, 40));
-        pnlAdd.add(txtCapacity, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 80, 40));
-
-        btnAdd.setBackground(new java.awt.Color(107, 79, 58));
-        btnAdd.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
-        btnAdd.setText("Add Table");
-        btnAdd.setBorderPainted(false);
-        btnAdd.setOpaque(true);
-        btnAdd.addActionListener(this::btnAddActionPerformed);
-        pnlAdd.add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 160, -1, -1));
 
         pnlDetails.setBackground(new java.awt.Color(240, 237, 231));
         pnlDetails.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(107, 79, 58)));
@@ -243,38 +203,49 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jLabel4.setText("Select a table to manage its status");
 
+        btnAdd.setBackground(new java.awt.Color(107, 79, 58));
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setText("Add Table");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+
         javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
         pnlMain.setLayout(pnlMainLayout);
         pnlMainLayout.setHorizontalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainLayout.createSequentialGroup()
                 .addGap(40, 40, 40)
-                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel4)
-                    .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addComponent(pnlTables, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(20, 20, 20)
-                        .addComponent(pnlAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(pnlMainLayout.createSequentialGroup()
                         .addComponent(pnlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(20, 20, 20)
-                        .addComponent(pnlRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(pnlRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlTables, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnAdd)))
                 .addContainerGap(130, Short.MAX_VALUE))
         );
         pnlMainLayout.setVerticalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(10, 10, 10)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
                     .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(jLabel4)))
-                .addGap(8, 8, 8)
-                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlTables, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(10, 10, 10)
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addGroup(pnlMainLayout.createSequentialGroup()
+                                .addGap(30, 30, 30)
+                                .addComponent(jLabel4)))
+                        .addGap(8, 8, 8))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnAdd)
+                        .addGap(18, 18, 18)))
+                .addComponent(pnlTables, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -314,14 +285,6 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnT05ActionPerformed
 
-    private void txtNumberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNumberActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtNumberActionPerformed
-
-    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAddActionPerformed
-
     private void btnActionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnActionActionPerformed
@@ -342,6 +305,13 @@ public class FloorPlanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbStatusActionPerformed
 
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        java.awt.Frame frame = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+
+        AddTable addT = new AddTable(frame, true, floorPlanFunction);
+        addT.setVisible(true);
+    }//GEN-LAST:event_btnAddActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAction;
@@ -361,21 +331,15 @@ public class FloorPlanPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel lblCapacity;
     private javax.swing.JLabel lblGuestName;
     private javax.swing.JLabel lblPartySize;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTableName;
-    private javax.swing.JPanel pnlAdd;
     private javax.swing.JPanel pnlDetails;
     private javax.swing.JPanel pnlMain;
     private javax.swing.JPanel pnlRemove;
     private javax.swing.JPanel pnlTables;
-    private javax.swing.JTextField txtCapacity;
-    private javax.swing.JTextField txtNumber;
     // End of variables declaration//GEN-END:variables
 }
